@@ -41,7 +41,6 @@ All colors are declared in `src/glass.css` (`:root` dark default and `:root[data
 | 10% — Accent & Focus | `--accent` | `#d7e0ec` | Active indicators, arrows, focus rings (`:focus-visible`) |
 | Primary CTA Button | `--button-bg` / `--button-ink` | `#e4eaf3` / `#111720` | Primary `.button-gold` actions |
 | Structural Hairlines | `--line` / `--line-strong` | `#afbfda33` / `#b8c5d863` | Structural dividers, telemetry grid rules, inspector headers |
-| Hardware Video Frame | `--ae-screen-bg` | `#0b0f16` | Darkroom screen bezel backing for 9:16 video showcase preview across dark & light modes |
 
 ### Light Theme (`:root[data-theme=light]`)
 
@@ -102,10 +101,9 @@ Loaded locally from `/fonts/` with `font-display: swap`:
 - **Max Elevation Depth:** Strictly 2 depths max above `--bg` (`--surface` card container -> `--surface-2` active header / flow ribbon / tool chip). Avoid triple nested cards.
 - **No Stray SVG Circuit Lines:** Flow progression uses explicit structured grid ribbons (`.ae-flow-ribbon`) with crisp aligned vector arrows — never free-floating orthogonal SVG wires across arbitrary viewport spaces.
 - **Homepage Entry & Discovery Spotlight:**
-  - Header & Mobile Drawer: `.nav-engine-pill` / `.nav-modal-featured` visually distinguishes the standalone `/agentic-engine` route from page scroll anchors.
-  - Hero Dispatch Pill (`.hero-dispatch`): Compact top pill above the Hero eyebrow linking directly to `/agentic-engine`.
-  - Archive Flagship Spotlight (`AgenticSpotlight` / `.ae-spotlight`): Top-of-Archive asymmetric banner combining real 9:16 video preview (`/videos/agentic-ops-thumb.jpg` + on-demand `/videos/agentic-ops-demo.mp4`), interactive 4-stage pipeline selector, and key hardware metrics, complemented by `.ae-feature-banner` inside `AiSandbox.tsx`.
-- **Interactive Controls:** Minimum `44px` hit height across buttons, video scrubbers, chapter selectors, spotlight pipeline tabs, copy actions, and navigation links.
+  - Header & Mobile Drawer: `.nav-engine-pill` / `.nav-modal-featured` visually distinguishes the standalone `/agentic-engine` route from page scroll anchors while preserving a clean Hero opening fold.
+  - Archive Flagship Entry Banner (`AgenticSpotlight` / `.ae-spotlight`): Concise 2-column entry banner at the top of `#archive` pairing title, tagline, brief summary, and single primary CTA (`Bedah Arsitektur Engine`) with a clean n8n-inspired 4-node schematic diagram (`.ae-n8n-canvas` using tokenized dot grid and orthogonal node bridges — full pipeline tabs, traces, and 9:16 video live exclusively inside `/agentic-engine`), complemented by `.ae-feature-banner` inside `AiSandbox.tsx`.
+- **Interactive Controls:** Minimum `44px` hit height across buttons, video scrubbers, chapter selectors, copy actions, and navigation links.
 
 ---
 
