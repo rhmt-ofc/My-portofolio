@@ -100,14 +100,17 @@ Loaded locally from `/fonts/` with `font-display: swap`:
 
 - **Max Elevation Depth:** Strictly 2 depths max above `--bg` (`--surface` card container -> `--surface-2` active header / flow ribbon / tool chip). Avoid triple nested cards.
 - **No Stray SVG Circuit Lines:** Flow progression uses explicit structured grid ribbons (`.ae-flow-ribbon`) with crisp aligned vector arrows — never free-floating orthogonal SVG wires across arbitrary viewport spaces.
-- **Featured Banners on Homepage:** `.ae-feature-banner` inside `Archive.tsx` and `AiSandbox.tsx` connects `/` seamlessly to `/agentic-engine` while keeping all homepage sections intact.
+- **Homepage Entry & Discovery Spotlight:**
+  - Header & Mobile Drawer: `.nav-engine-pill` / `.nav-modal-featured` visually distinguishes the standalone `/agentic-engine` route from page scroll anchors while preserving a clean Hero opening fold.
+  - Archive Flagship Entry Banner (`AgenticSpotlight` / `.ae-spotlight`): Concise 2-column entry banner at the top of `#archive` pairing title, tagline, brief summary, and single primary CTA (`Bedah Arsitektur Engine`) with a clean n8n-inspired 4-node schematic diagram (`.ae-n8n-canvas` using tokenized dot grid and orthogonal node bridges — full pipeline tabs, traces, and 9:16 video live exclusively inside `/agentic-engine`), complemented by `.ae-feature-banner` inside `AiSandbox.tsx`.
 - **Interactive Controls:** Minimum `44px` hit height across buttons, video scrubbers, chapter selectors, copy actions, and navigation links.
 
 ---
 
 ## 7. Iconography & Media Rules
 
-- **Icon library:** `lucide-react` exclusively (`ArrowLeft`, `ArrowRight`, `ArrowUpRight`, `Play`, `Pause`, `Volume2`, `VolumeX`, `RotateCcw`, `Check`, `Copy`, `Sun`, `Moon`, `Menu`, etc.).
+- **UI Chrome & Interactive Controls:** `lucide-react` exclusively for navigation, actions, and media controls (`ArrowLeft`, `ArrowRight`, `ArrowUpRight`, `Play`, `Pause`, `Volume2`, `VolumeX`, `RotateCcw`, `Check`, `Copy`, `Sun`, `Moon`, `Menu`, `Workflow`, `Terminal`).
+- **Official Brand & Stack Logos (Mandatory):** Every named platform, runtime, cloud runner, and AI model in workflow nodes, tool chips, stage tabs, and stack matrices MUST use its authentic official brand SVG/PNG asset from `/public/images/tools/` (`telegram.svg`, `bash.svg`, `ubuntu.svg`, `antigravity.svg`, `gemini.svg`, `ffmpeg.svg`, `remotion.svg`, `githubactions.svg`, `pm2.svg`, `playwright.svg`, `github.svg`, `google-ai-studio.png`, etc.). Never substitute generic wireframe `lucide-react` icons for real platform logos.
 - **Zero Emoji Icons:** Never place Unicode/system emojis inside buttons, cards, badges, or headings.
 - **Video Showcase Asset:** Real `1080x1920` MP4 output (`/videos/agentic-ops-demo.mp4` + `/videos/agentic-ops-thumb.jpg`) in an `aspect-ratio: 9 / 16` phone viewport container with synced timeline chapter triggers.
 

@@ -5,7 +5,7 @@ import {
   ArrowUpRight,
   Check,
   Copy,
-  Cpu,
+  Globe,
   Menu,
   Moon,
   Pause,
@@ -21,6 +21,7 @@ import {
   ENGINEERING_DECISIONS,
   PIPELINE_STAGES,
   STACK_MATRIX,
+  TOOL_BRAND_ICONS,
   VIDEO_CHAPTERS,
 } from '../data/agenticEngine';
 import { BlueprintDivider } from '../components/BlueprintDivider';
@@ -273,7 +274,14 @@ export default function AgenticEnginePage({ onNavigate }: AgenticEnginePageProps
           <div className="ae-hero-bg" aria-hidden="true" />
           <div className="wrap ae-hero-inner">
             <span className="ae-label-tag">
-              <Cpu size={15} />
+              <img
+                className="ae-brand-inline"
+                src="/images/tools/antigravity.svg"
+                alt=""
+                width={16}
+                height={16}
+                decoding="async"
+              />
               <span>Case study · Autonomous Agentic Engine</span>
             </span>
 
@@ -340,8 +348,18 @@ export default function AgenticEnginePage({ onNavigate }: AgenticEnginePageProps
                     }}
                     onKeyDown={(e) => handleTabKeyDown(e, idx)}
                   >
-                    <span className="ae-stage-num">
-                      {item.step} · {item.layer}
+                    <span className="ae-stage-tab-head">
+                      <img
+                        className="ae-stage-tab-logo"
+                        src={item.icon}
+                        alt=""
+                        width={18}
+                        height={18}
+                        decoding="async"
+                      />
+                      <span className="ae-stage-num">
+                        {item.step} · {item.layer}
+                      </span>
                     </span>
                     <span className="ae-stage-name">{item.shortTitle}</span>
                   </button>
@@ -410,11 +428,26 @@ export default function AgenticEnginePage({ onNavigate }: AgenticEnginePageProps
                 </div>
 
                 <div className="ae-tools-row" aria-label="Komponen pada tahap ini">
-                  {stage.tools.map((tool) => (
-                    <span className="ae-tool-chip" key={tool}>
-                      {tool}
-                    </span>
-                  ))}
+                  {stage.tools.map((tool) => {
+                    const iconSrc = TOOL_BRAND_ICONS[tool];
+                    return (
+                      <span className="ae-tool-chip" key={tool}>
+                        {iconSrc ? (
+                          <img
+                            className="ae-tool-chip-logo"
+                            src={iconSrc}
+                            alt=""
+                            width={14}
+                            height={14}
+                            decoding="async"
+                          />
+                        ) : (
+                          <Globe size={13} aria-hidden="true" />
+                        )}
+                        <span>{tool}</span>
+                      </span>
+                    );
+                  })}
                 </div>
               </div>
 
@@ -609,7 +642,19 @@ export default function AgenticEnginePage({ onNavigate }: AgenticEnginePageProps
                   <ul className="ae-stack-items">
                     {group.items.map((item) => (
                       <li key={item.name}>
-                        <strong>{item.name}</strong>
+                        <div className="ae-stack-item-head">
+                          {item.icon && (
+                            <img
+                              className="ae-stack-item-logo"
+                              src={item.icon}
+                              alt=""
+                              width={18}
+                              height={18}
+                              decoding="async"
+                            />
+                          )}
+                          <strong>{item.name}</strong>
+                        </div>
                         <span>{item.role}</span>
                       </li>
                     ))}
