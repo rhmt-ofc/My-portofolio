@@ -6,7 +6,8 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/admin", "destination": "/admin.html" }
+    { "source": "/admin", "destination": "/admin.html" },
+    { "source": "/agentic-engine", "destination": "/agentic-engine.html" }
   ],
   "functions": {
     "api/chat.js": { "maxDuration": 30 },

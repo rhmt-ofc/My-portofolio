@@ -24,6 +24,14 @@ function localApi(): Plugin {
           if (!res.writableEnded) { res.statusCode = 400; res.end(JSON.stringify({ error: 'Permintaan tidak valid.' })); }
         }
       });
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use((req, _res, next) => {
+        if (req.url && /^\/agentic-engine\/?(\?.*)?$/.test(req.url)) {
+          req.url = req.url.replace(/^\/agentic-engine\/?/, '/agentic-engine.html');
+        }
+        next();
+      });
     }
   };
 }

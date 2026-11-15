@@ -13,3 +13,4 @@ playwright-report/
 
 # Video previews
 *.mp4
+!public/videos/*.mp4
