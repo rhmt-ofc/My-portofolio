@@ -33,34 +33,42 @@ export default function ToolOrbit({paused=false,compact=false,selected=null,onSe
   useEffect(()=>{
     const el=host.current; if(!el)return;
     const buttons=Array.from(el.querySelectorAll<HTMLElement>('.orbit-node'));
+    const lastZ=new Array<string>(buttons.length).fill('');
     buttons.forEach(button=>{button.style.left='50%';button.style.top='50%';});
     const runners=Array.from(el.querySelectorAll<SVGCircleElement>('.orbit-runner'));
     const auras=Array.from(el.querySelectorAll<SVGCircleElement>('.orbit-runner-aura'));
     const trails=Array.from(el.querySelectorAll<SVGCircleElement>('.orbit-trail'));
-    let visible=false,last=0,drawAt=0;
+    let visible=false,last=0,drawAt=0,width=el.clientWidth,height=el.clientHeight;
     const media=matchMedia('(prefers-reduced-motion: reduce)');
     const draw=()=>{
-      const points=orbitLayout(time.current,rotation.current),width=el.clientWidth,height=el.clientHeight;
-      points.forEach((point,i)=>{const button=buttons[i];if(!button)return;button.style.transform=`translate3d(${(point.x-.5)*width}px,${(point.y-.5)*height}px,0) translate(-50%,-50%) scale(${.91+point.z*.07})`;button.style.zIndex=String(5+Math.round((point.z+1)*2));});
+      if(!width||!height)return;
+      const points=orbitLayout(time.current,rotation.current);
+      points.forEach((point,i)=>{
+        const button=buttons[i];if(!button)return;
+        button.style.transform=`translate3d(${((point.x-.5)*width).toFixed(1)}px,${((point.y-.5)*height).toFixed(1)}px,0) translate(-50%,-50%) scale(${(.91+point.z*.07).toFixed(3)})`;
+        const z=String(5+Math.round((point.z+1)*2));
+        if(lastZ[i]!==z){lastZ[i]=z;button.style.zIndex=z;}
+      });
       ORBIT_LANES.forEach((lane,i)=>{
         const baseAngle=time.current*lane.speed+rotation.current+lane.phase+(lane.count?Math.PI/lane.count:.7);
         const point=orbitPoint(lane,baseAngle);
-        if(runners[i]){runners[i].setAttribute('cx',String(point.x*1000));runners[i].setAttribute('cy',String(point.y*1000));}
-        if(auras[i]){auras[i].setAttribute('cx',String(point.x*1000));auras[i].setAttribute('cy',String(point.y*1000));}
+        const tf=`translate(${(point.x*1000).toFixed(1)}px,${(point.y*1000).toFixed(1)}px)`;
+        if(runners[i])runners[i].style.transform=tf;
+        if(auras[i])auras[i].style.transform=tf;
         if(i>=2){
           const offset=(i-2)*3;
           [1,2,3].forEach((t,idx)=>{
             const trailAngle=baseAngle-t*0.09*Math.sign(lane.speed||1);
             const tp=orbitPoint(lane,trailAngle);
             const tr=trails[offset+idx];
-            if(tr){tr.setAttribute('cx',String(tp.x*1000));tr.setAttribute('cy',String(tp.y*1000));}
+            if(tr)tr.style.transform=`translate(${(tp.x*1000).toFixed(1)}px,${(tp.y*1000).toFixed(1)}px)`;
           });
         }
       });
     };
     const canMove=()=>shouldAnimateOrbit({visible,hidden:document.hidden,paused:paused||localPause||document.documentElement.dataset.motion==='off',reduced:media.matches,selected:!!current,interacting:false,blocked:document.documentElement.hasAttribute('data-intro')||document.documentElement.hasAttribute('data-panel-open')||document.documentElement.dataset.heroCovered==='true'});
-    const tick=(now:number)=>{frame.current=0;if(!canMove())return;if(!drawAt||now-drawAt>=32){const dt=last?Math.min(.08,(now-last)/1000):0;last=now;drawAt=now;const next=advanceOrbit({time:time.current,rotation:rotation.current,momentum:momentum.current},dt);time.current=next.time;rotation.current=next.rotation;momentum.current=next.momentum;draw();}frame.current=requestAnimationFrame(tick);};
-    const wake=()=>{cancelAnimationFrame(frame.current);frame.current=0;last=0;drawAt=0;draw();el.dataset.moving=canMove()?'true':'false';if(canMove())frame.current=requestAnimationFrame(tick);};
+    const tick=(now:number)=>{frame.current=0;if(!canMove())return;const interval=width<420?42:32;if(!drawAt||now-drawAt>=interval){const dt=last?Math.min(.08,(now-last)/1000):0;last=now;drawAt=now;const next=advanceOrbit({time:time.current,rotation:rotation.current,momentum:momentum.current},dt);time.current=next.time;rotation.current=next.rotation;momentum.current=next.momentum;draw();}frame.current=requestAnimationFrame(tick);};
+    const wake=()=>{cancelAnimationFrame(frame.current);frame.current=0;last=0;drawAt=0;width=el.clientWidth;height=el.clientHeight;draw();el.dataset.moving=canMove()?'true':'false';if(canMove())frame.current=requestAnimationFrame(tick);};
     const io=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;wake();},{rootMargin:'40px'});io.observe(el);
     const changes=new MutationObserver(wake);changes.observe(document.documentElement,{attributes:true,attributeFilter:['data-motion','data-intro','data-panel-open','data-hero-covered']});
     const resize=new ResizeObserver(wake);resize.observe(el);
@@ -111,9 +119,9 @@ export default function ToolOrbit({paused=false,compact=false,selected=null,onSe
         {ORBIT_LANES.map((lane,i)=><g key={i}>
           <path d={orbitPath(lane)} className="orbit-rail-shadow"/>
           <path d={orbitPath(lane)} stroke={`url(#${compact?'orbit-silver-hero':'orbit-silver-tools'})`} className={`orbit-rail ${i>=2?'orbit-rail-accent':''}`}/>
-          <circle className="orbit-runner-aura" fill="url(#runner-glow-silver)" cx="500" cy="500" r={i>=2?24:0} opacity={i>=2?0.8:0}/>
-          {i>=2 && [1,2,3].map(t=><circle key={t} className="orbit-trail" fill="url(#runner-glow-silver)" cx="500" cy="500" r={8-t*1.8} opacity={0.65-t*0.18}/>)}
-          <circle className="orbit-runner" fill={i>=2?'url(#runner-electron-silver)':`url(#${compact?'orbit-ball-hero':'orbit-ball-tools'})`} cx="500" cy="500" r={i>=2?9:(i===1?11:8)}/>
+          <circle className="orbit-runner-aura" fill="url(#runner-glow-silver)" cx="0" cy="0" r={i>=2?24:0} opacity={i>=2?0.8:0} style={{transform:'translate(500px,500px)'}}/>
+          {i>=2 && [1,2,3].map(t=><circle key={t} className="orbit-trail" fill="url(#runner-glow-silver)" cx="0" cy="0" r={8-t*1.8} opacity={0.65-t*0.18} style={{transform:'translate(500px,500px)'}}/>)}
+          <circle className="orbit-runner" fill={i>=2?'url(#runner-electron-silver)':`url(#${compact?'orbit-ball-hero':'orbit-ball-tools'})`} cx="0" cy="0" r={i>=2?9:(i===1?11:8)} style={{transform:'translate(500px,500px)'}}/>
         </g>)}
       </svg>
       <div className="orbit-core"><div className="orbit-core-glow"/><div className="orbit-core-rim"/><Mark/><span>R_HMT</span><small>{nodes.length} TOOLS / STILL EXPLORING</small></div>

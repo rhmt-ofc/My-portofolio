@@ -653,11 +653,14 @@ html[data-theme="light"] {
   letter-spacing: 0.5px;
 }
 
-/* Responsive Mobile Tuning */
+/* Responsive Mobile Tuning (zero costly mobile blur/drop-shadow filter passes) */
 @media (max-width: 768px) {
   .rhombus-wing {
     width: 24px;
     height: 68px;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--surface);
   }
   .rhombus-wing-left {
     left: 3px;
@@ -665,10 +668,24 @@ html[data-theme="light"] {
   .rhombus-wing-right {
     right: 3px;
   }
+  .bp-atom-center,
+  .quantum-cluster-badge,
+  .hero-quantum-orbit-header {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--surface);
+  }
   .quantum-cluster-badge {
     width: 100%;
     justify-content: space-between;
     box-sizing: border-box;
+  }
+  .alterebro-atom,
+  .alterebro-atom [class^="electron"],
+  .rw-rhombus-outer,
+  .rw-core-dot,
+  .mag-orbit {
+    filter: none !important;
   }
 }
 

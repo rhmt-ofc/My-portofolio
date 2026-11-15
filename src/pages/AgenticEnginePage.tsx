@@ -46,13 +46,15 @@ export default function AgenticEnginePage({ onNavigate }: AgenticEnginePageProps
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('pipeline');
 
-  // Pipeline workbench state
+  // Pipeline workbench state (auto-cycles while visible until visitor manually picks a stage)
   const [activeStageIdx, setActiveStageIdx] = useState(0);
-  const [simulating, setSimulating] = useState(false);
+  const [autoCycle, setAutoCycle] = useState(true);
+  const [pipelineVisible, setPipelineVisible] = useState(false);
   const [copiedTrace, setCopiedTrace] = useState(false);
   const [copyNote, setCopyNote] = useState('');
   const copyTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const pipelineRef = useRef<HTMLElement>(null);
 
   // Video showcase state
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -67,20 +69,33 @@ export default function AgenticEnginePage({ onNavigate }: AgenticEnginePageProps
   useEffect(() => {
     document.title = 'Autonomous Agentic Engine & Cloud Video Pipeline — R_HMT OFC';
     const root = document.documentElement;
+    const header = document.querySelector<HTMLElement>('.site-header');
     let raf = 0;
+    let scrollMax = Math.max(0, root.scrollHeight - window.innerHeight);
+
+    const measure = () => {
+      scrollMax = Math.max(0, root.scrollHeight - window.innerHeight);
+    };
 
     const updateProgress = () => {
       raf = 0;
-      const total = root.scrollHeight - window.innerHeight;
-      root.style.setProperty('--read-progress', String(total > 0 ? Math.min(1, Math.max(0, window.scrollY / total)) : 0));
+      const progress = scrollMax > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollMax)) : 0;
+      header?.style.setProperty('--read-progress', progress.toFixed(4));
     };
     const onScroll = () => {
       if (!raf) raf = window.requestAnimationFrame(updateProgress);
     };
+    const onResize = () => {
+      measure();
+      onScroll();
+    };
 
+    measure();
     updateProgress();
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
+    window.addEventListener('resize', onResize);
+    const bodyResize = new ResizeObserver(onResize);
+    bodyResize.observe(document.body);
 
     const io = new IntersectionObserver(
       (entries) => {
@@ -92,23 +107,35 @@ export default function AgenticEnginePage({ onNavigate }: AgenticEnginePageProps
     );
     document.querySelectorAll('#pipeline, #showcase, #decisions, #stack').forEach((el) => io.observe(el));
 
+    const pipelineEl = pipelineRef.current;
+    const pipelineIo = pipelineEl
+      ? new IntersectionObserver(
+          ([entry]) => setPipelineVisible(entry.isIntersecting),
+          { rootMargin: '40px' },
+        )
+      : null;
+    if (pipelineEl && pipelineIo) pipelineIo.observe(pipelineEl);
+
     return () => {
       clearTimeout(copyTimer.current);
       if (raf) window.cancelAnimationFrame(raf);
+      bodyResize.disconnect();
+      pipelineIo?.disconnect();
       window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
+      window.removeEventListener('resize', onResize);
       io.disconnect();
-      root.style.setProperty('--read-progress', '0');
+      header?.style.setProperty('--read-progress', '0');
     };
   }, []);
 
   useEffect(() => {
-    if (!simulating || reduced) return;
+    if (!autoCycle || !pipelineVisible || reduced) return;
     const id = setInterval(() => {
+      if (document.hidden) return;
       setActiveStageIdx((prev) => (prev + 1) % PIPELINE_STAGES.length);
     }, 4200);
     return () => clearInterval(id);
-  }, [simulating, reduced]);
+  }, [autoCycle, pipelineVisible, reduced]);
 
   function navigateHome(e?: React.MouseEvent) {
     if (onNavigate && e && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
@@ -126,7 +153,7 @@ export default function AgenticEnginePage({ onNavigate }: AgenticEnginePageProps
     else return;
 
     e.preventDefault();
-    setSimulating(false);
+    setAutoCycle(false);
     setActiveStageIdx(next);
     tabRefs.current[next]?.focus();
   }
@@ -317,7 +344,7 @@ export default function AgenticEnginePage({ onNavigate }: AgenticEnginePageProps
         </section>
 
         {/* Section 1: Interactive 4-Stage Pipeline Sandbox */}
-        <section className="section-pad" id="pipeline" aria-labelledby="ae-pipeline-title">
+        <section ref={pipelineRef} className="section-pad" id="pipeline" aria-labelledby="ae-pipeline-title">
           <div className="wrap">
             <Chapter number="01">INTERACTIVE ARCHITECTURE FLOW</Chapter>
             <div className="ae-section-head">
@@ -343,7 +370,7 @@ export default function AgenticEnginePage({ onNavigate }: AgenticEnginePageProps
                     tabIndex={activeStageIdx === idx ? 0 : -1}
                     className="ae-stage-tab"
                     onClick={() => {
-                      setSimulating(false);
+                      setAutoCycle(false);
                       setActiveStageIdx(idx);
                     }}
                     onKeyDown={(e) => handleTabKeyDown(e, idx)}
@@ -365,18 +392,6 @@ export default function AgenticEnginePage({ onNavigate }: AgenticEnginePageProps
                   </button>
                 ))}
               </div>
-
-              {!reduced && (
-                <button
-                  type="button"
-                  className="ae-sim-toggle"
-                  onClick={() => setSimulating((s) => !s)}
-                  aria-pressed={simulating}
-                >
-                  {simulating ? <Pause size={16} /> : <Play size={16} />}
-                  <span>{simulating ? 'Jeda simulasi' : 'Putar simulasi'}</span>
-                </button>
-              )}
             </div>
 
             <div

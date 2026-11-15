@@ -20,7 +20,6 @@
   pointer-events: none;
   transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1),
               opacity 1s ease;
-  will-change: transform;
 }
 
 .ambient-orb-1 {
@@ -212,7 +211,7 @@ html[data-chapter="ethos"] .ambient-orb-1 {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 50%);
   opacity: calc((1 - var(--scene-spread, 1)) * 0.38);
   transform: translate3d(calc(var(--scene-drift, 0px) * -0.4), 0, 0);
-  transition: opacity 0.25s ease, transform 0.14s linear;
+  transition: opacity 0.25s ease;
   pointer-events: none;
 }
 
@@ -220,6 +219,22 @@ html[data-chapter="ethos"] .ambient-orb-1 {
 .anime-card:hover::after {
   opacity: 1;
   transform: none;
+}
+
+@media (max-width: 768px) {
+  .ambient-orb {
+    transition: none;
+  }
+  html[data-chapter] .ambient-orb-1 {
+    transform: translate(-50%, -40%) scale(0.9);
+    opacity: 0.08;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.32) 0%, transparent 65%);
+  }
+  .ambient-orb-2,
+  .work-card::after,
+  .anime-card::after {
+    display: none;
+  }
 }
 
 /* --- Accessibility (prefers-reduced-motion) --- */

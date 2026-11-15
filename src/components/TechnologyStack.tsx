@@ -1,5 +1,5 @@
 import { useRef, useState, type PointerEvent } from 'react';
-import { Layers3, Play, Check } from 'lucide-react';
+import { Layers3 } from 'lucide-react';
 import { useStackSequence } from '../hooks/useStackSequence';
 import ToolIcon from './ToolIcon';
 const technologies=[
@@ -14,7 +14,7 @@ const technologies=[
 ];
 export default function TechnologyStack({paused}:{paused:boolean}){
   const host=useRef<HTMLDivElement>(null),[selected,setSelected]=useState<number|null>(null),[expanded,setExpanded]=useState(false);
-  const {stage,phase,start,running}=useStackSequence(paused);
+  const {stage,phase}=useStackSequence(paused);
   const groups=[0,1,0,0,2,1,2,1],phaseNames=['Source','Build','Deploy'];
   function tilt(e:PointerEvent<HTMLDivElement>){if(paused||e.pointerType!=='mouse')return;const r=e.currentTarget.getBoundingClientRect();host.current?.style.setProperty('--tech-rx',`${-(e.clientY-r.top-r.height/2)/r.height*5}deg`);host.current?.style.setProperty('--tech-ry',`${(e.clientX-r.left-r.width/2)/r.width*6}deg`);}
   function reset(){host.current?.style.setProperty('--tech-rx','0deg');host.current?.style.setProperty('--tech-ry','0deg');}
@@ -34,8 +34,7 @@ export default function TechnologyStack({paused}:{paused:boolean}){
         <div className="tech-pipeline" aria-label="Alur: Source, Build, Deploy">{phaseNames.map((name,i)=><span key={name} className={phase===i?'pipeline-active':phase>i?'pipeline-done':''}><i aria-hidden="true"/>{String(i+1).padStart(2,'0')} / {name.toUpperCase()}</span>)}</div>
       </div>
     </div>
-    <div className="tech-stack-footer"><span>BUILT INTO THIS PORTFOLIO</span><div className="tech-actions"><button className="tech-run" onClick={start} disabled={running} aria-label="Putar animasi alur Source, Build, Deploy">{phase===3?<Check size={14}/>:<Play size={14}/>} {running?phaseNames[phase]:phase===3?'Putar lagi':'Jalankan alur'}</button><button onClick={()=>setExpanded(v=>!v)} aria-pressed={expanded}><Layers3 size={14}/>{expanded?'Rapatkan layer':'Pisahkan layer'}</button></div></div>
-    <span className="sr-only" aria-live="polite">{phase===3?'Alur visual Source, Build, Deploy selesai.':running?`Alur visual: ${phaseNames[phase]}.`:''}</span>
+    <div className="tech-stack-footer"><span>BUILT INTO THIS PORTFOLIO</span><div className="tech-actions"><button onClick={()=>setExpanded(v=>!v)} aria-pressed={expanded}><Layers3 size={14}/>{expanded?'Rapatkan layer':'Pisahkan layer'}</button></div></div>
     <div className="tech-description" aria-live="polite"><strong>{selected===null?'Under the glass.':technologies[selected].name}</strong><p>{selected===null?'Pilih teknologi untuk melihat perannya. Stack implementasi ini berbeda dari daftar tools yang pernah aku eksplorasi.':technologies[selected].detail}</p></div>
   </div>;
 }

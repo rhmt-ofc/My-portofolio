@@ -277,26 +277,6 @@ body {
   line-height: 1.3;
 }
 
-.ae-sim-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 46px;
-  padding: 0 18px;
-  border-radius: 10px;
-  background: var(--surface);
-  border: 1px solid var(--line-strong);
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--ink);
-  white-space: nowrap;
-  transition: transform 0.2s ease;
-}
-
-.ae-sim-toggle:hover {
-  transform: translateY(-2px);
-}
-
 /* Workbench Split Panel (Max 2 Surface Depths) */
 .ae-workbench {
   display: grid;
@@ -1252,7 +1232,6 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .ae-back-link,
   .ae-stage-tab,
-  .ae-sim-toggle,
   .ae-copy-btn,
   .ae-video-btn,
   .ae-chapter-btn,
