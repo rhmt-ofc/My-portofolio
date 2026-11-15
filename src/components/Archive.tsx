@@ -1,8 +1,9 @@
-import { useEffect, useState, type MouseEvent } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Search, X } from 'lucide-react';
 import { PROJECTS, statusLabels } from '../data';
 import type { Project } from '../types';
 import { Chapter, Modal, VisitButton } from './Primitives';
+import AgenticSpotlight from './AgenticSpotlight';
 import { useWorkShelf } from '../hooks/useWorkShelf';
 
 const categories = [{ id: 'all', name: 'Semua' }, { id: 'AI Tools', name: 'AI & eksplorasi' }, { id: 'Utilities', name: 'Tools' }, { id: 'Productivity', name: 'Produktivitas' }, { id: 'Archive Experiments', name: 'Eksperimen' }];
@@ -53,11 +54,6 @@ export default function Archive({ onNavigate }: { onNavigate?: (path: string) =>
   const [filter, setFilter] = useState('all'); const [query, setQuery] = useState('');
   const { shelf, position, visiblePosition, move, moveBy, handlers } = useWorkShelf(`${filter}\u0000${query}`);
   const [active, setActive] = useState<Project | null>(null);
-  const goEngine = (e: MouseEvent<HTMLAnchorElement>) => {
-    if (!onNavigate || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-    e.preventDefault();
-    onNavigate('/agentic-engine');
-  };
 
   useEffect(() => { const sync = () => { if (location.hash.startsWith('#work-')) setActive(PROJECTS.find(p => `#work-${p.id}` === location.hash) || null); else setActive(null); }; sync(); window.addEventListener('hashchange', sync); return () => window.removeEventListener('hashchange', sync); }, []);
 
@@ -80,6 +76,7 @@ export default function Archive({ onNavigate }: { onNavigate?: (path: string) =>
     <div className="wrap">
       <Chapter number="01">THE DIGITAL ARCHIVE</Chapter>
       <div className="section-heading"><h2 id="archive-title">Selected Works.<br/><em>Build. Learn. Repeat.</em></h2><div><p>Kumpulan project dan eksperimen yang pernah aku buat. Beberapa masih berjalan, beberapa sudah archived tapi tetap dicatat sebagai bagian dari learning journey.</p><p className="micro-note">KLIK COVER / JUDUL UNTUK DETAIL</p></div></div>
+      <AgenticSpotlight onNavigate={onNavigate}/>
       <div className="archive-toolbar"><div className="filter-list" aria-label="Filter karya">{categories.map(c => <button key={c.id} onClick={() => { setFilter(c.id); }} aria-pressed={filter === c.id} className={filter === c.id ? 'active' : ''}>{c.name}</button>)}</div><div className="search-box"><Search size={18}/><input type="text" placeholder="Cari karya..." value={query} onChange={e => setQuery(e.target.value)} aria-label="Cari proyek berdasarkan nama atau teknologi"/><button hidden={!query} onClick={() => setQuery('')} aria-label="Bersihkan pencarian"><X size={18}/></button></div></div>
       <p className="sr-only" role="status">{selection.length} karya ditemukan</p>
       <div className="shelf-navigation"><span>DRAG / SWIPE TO EXPLORE</span><div><span aria-live="polite">{selection.length ? String(cursor + 1).padStart(2, '0') : '00'} <small>/ {String(selection.length).padStart(2, '0')}</small></span><div className="nav-buttons"><button className="icon-button" onClick={() => moveBy(-1)} disabled={cursor <= 0} aria-label="Karya sebelumnya"><ArrowLeft size={18}/></button><button className="icon-button" onClick={() => moveBy(1)} disabled={cursor >= selection.length - 1} aria-label="Karya berikutnya"><ArrowRight size={18}/></button></div></div></div>
@@ -94,16 +91,6 @@ export default function Archive({ onNavigate }: { onNavigate?: (path: string) =>
       {!selection.length && <div className="empty-state"><Search size={30}/><h3>Belum ketemu.</h3><p>Coba nama karya, teknologi, atau kata yang berbeda.</p><button className="text-link" onClick={() => setQuery('')}>Bersihkan pencarian</button></div>}
       {selection.length > 1 && <div className="shelf-track"><input type="range" min="0" max={selection.length - 1} value={cursor} aria-label="Pilih posisi pada rak karya" aria-valuetext={`Karya ${cursor + 1} dari ${selection.length}`} onChange={e => move(Number(e.target.value))}/></div>}
       <div className="archive-bottom"><span>Semua {PROJECTS.length} proyek tetap di arsip.</span><span className="micro-note">BUKA COVER / DESKRIPSI & STACK</span></div>
-      <div className="ae-feature-banner">
-        <div>
-          <strong>Autonomous Agentic Engine &amp; Cloud Video Pipeline</strong>
-          <span>Architecture teardown: Dual-VPS SSH bridge, AGY worker dispatch, Google AI Puck TTS &amp; Remotion Cloud Runner.</span>
-        </div>
-        <a className="button button-gold" href="/agentic-engine" onClick={goEngine}>
-          <span>Bedah arsitektur</span>
-          <ArrowUpRight size={16}/>
-        </a>
-      </div>
       {active && <Modal label={active.name} onClose={close} className="work-modal">
         <WorkCover work={active} isModal={true} />
         <h2><WorkFavicon url={active.url} icon={active.icon} title={active.name}/><span>{active.name}</span></h2>
