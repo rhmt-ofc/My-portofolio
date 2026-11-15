@@ -10,6 +10,7 @@ export interface PipelineStage {
   title: string;
   shortTitle: string;
   layer: string;
+  icon: string;
   summary: string;
   problem: string;
   resolution: string;
@@ -42,8 +43,26 @@ export interface EngineeringDecision {
 export interface StackGroup {
   category: string;
   subtitle: string;
-  items: { name: string; role: string }[];
+  items: { name: string; role: string; icon?: string }[];
 }
+
+export const TOOL_BRAND_ICONS: Record<string, string> = {
+  'Telegraf Bot API': '/images/tools/telegram.svg',
+  'PM2 Watchdog': '/images/tools/pm2.svg',
+  'OpenSSH Tunnel': '/images/tools/bash.svg',
+  'systemd-resolved': '/images/tools/ubuntu.svg',
+  'TypeScript / React 19': '/images/tools/react.svg',
+  'Bash / Git CLI': '/images/tools/github.svg',
+  'Ops Deck Telemetry': '/images/tools/antigravity.svg',
+  'gemini-2.5-flash-preview-tts': '/images/tools/gemini.svg',
+  'Voice: Puck': '/images/tools/google-ai-studio.png',
+  'FFmpeg silencedetect': '/images/tools/ffmpeg.svg',
+  'FFprobe': '/images/tools/ffmpeg.svg',
+  'Remotion 4': '/images/tools/remotion.svg',
+  'GitHub Actions API': '/images/tools/githubactions.svg',
+  'FFprobe Check': '/images/tools/ffmpeg.svg',
+  'Telegram sendVideo': '/images/tools/telegram.svg',
+};
 
 export const ENGINE_METRICS: EngineMetric[] = [
   {
@@ -75,6 +94,7 @@ export const PIPELINE_STAGES: PipelineStage[] = [
     title: 'Ingress & Dual-VPS SSH Bridge',
     shortTitle: 'Ingress & Bridge',
     layer: 'Gateway Layer',
+    icon: '/images/tools/telegram.svg',
     summary:
       'Satu perintah teks atau lampiran gambar dikirim melalui Telegram atau WhatsApp ke VPS-1 (Gateway), lalu diteruskan lewat jembatan SSH ke VPS-2 (Worker) yang terisolasi.',
     problem:
@@ -104,6 +124,7 @@ export const PIPELINE_STAGES: PipelineStage[] = [
     title: 'Autonomous Agent & Multi-Account Pool',
     shortTitle: 'Agent Execution',
     layer: 'Orchestration Layer',
+    icon: '/images/tools/antigravity.svg',
     summary:
       'Di VPS-2 Worker, AGY Orchestrator membedah kode repositori, melakukan riset web, menjalankan uji tipe/build, dan mengarahkan sub-agen paralel dengan rotasi kuota akun.',
     problem:
@@ -127,6 +148,7 @@ export const PIPELINE_STAGES: PipelineStage[] = [
     title: 'Google AI TTS & FFmpeg Silence Detection',
     shortTitle: 'Audio & Sync',
     layer: 'Forensic Sync Layer',
+    icon: '/images/tools/ffmpeg.svg',
     summary:
       'Skrip narasi dibacakan oleh Gemini TTS (voice preset Puck), dikonversi dari PCM 24kHz ke MP3 192k, lalu jeda napas nyatanya dipetakan kata demi kata.',
     problem:
@@ -155,6 +177,7 @@ export const PIPELINE_STAGES: PipelineStage[] = [
     title: 'Offloaded Cloud Rendering & Telegram Delivery',
     shortTitle: 'Cloud Render',
     layer: 'Delivery Layer',
+    icon: '/images/tools/remotion.svg',
     summary:
       'Setelah still frame terverifikasi di VPS, komposisi didorong ke GitHub agar GitHub Actions Cloud Runner merender seluruh 2.103 frame lewat Chromium headless.',
     problem:
@@ -262,30 +285,30 @@ export const STACK_MATRIX: StackGroup[] = [
     category: 'Ingress & Orchestration',
     subtitle: 'Kendali jarak jauh & eksekusi server',
     items: [
-      { name: 'Telegram Bot (Telegraf)', role: 'Antarmuka perintah & pengiriman artefak MP4' },
-      { name: 'Dual-VPS SSH Bridge', role: 'Pemisahan gateway pesan dan worker eksekusi' },
-      { name: 'PM2 Watchdog', role: 'Menjaga loop polling bot tetap pulih otomatis' },
-      { name: 'Ops Deck & Task Map', role: 'Pemantauan proses, CPU, dan pool akun live' },
+      { name: 'Telegram Bot (Telegraf)', role: 'Antarmuka perintah & pengiriman artefak MP4', icon: '/images/tools/telegram.svg' },
+      { name: 'Dual-VPS SSH Bridge', role: 'Pemisahan gateway pesan dan worker eksekusi', icon: '/images/tools/bash.svg' },
+      { name: 'PM2 Watchdog', role: 'Menjaga loop polling bot tetap pulih otomatis', icon: '/images/tools/pm2.svg' },
+      { name: 'Ops Deck & Task Map', role: 'Pemantauan proses, CPU, dan pool akun live', icon: '/images/tools/antigravity.svg' },
     ],
   },
   {
     category: 'AI & Media Pipeline',
     subtitle: 'Sintesis suara, sinkronisasi, dan video-as-code',
     items: [
-      { name: 'Google AI Studio (Puck TTS)', role: 'Narasi suara Indonesia jernih dan natural' },
-      { name: 'FFmpeg & FFprobe', role: 'Deteksi jeda -28dB dan verifikasi stream MP4' },
-      { name: 'Remotion (React 19 + TS)', role: 'Komposisi scene vertikal 1080×1920 @ 30fps' },
-      { name: 'Subtitles Anti-Drift JSON', role: 'Highlight kata sinkron dengan segmen bicara' },
+      { name: 'Google AI Studio (Puck TTS)', role: 'Narasi suara Indonesia jernih dan natural', icon: '/images/tools/google-ai-studio.png' },
+      { name: 'FFmpeg & FFprobe', role: 'Deteksi jeda -28dB dan verifikasi stream MP4', icon: '/images/tools/ffmpeg.svg' },
+      { name: 'Remotion (React 19 + TS)', role: 'Komposisi scene vertikal 1080×1920 @ 30fps', icon: '/images/tools/remotion.svg' },
+      { name: 'Subtitles Anti-Drift JSON', role: 'Highlight kata sinkron dengan segmen bicara', icon: '/images/tools/gemini.svg' },
     ],
   },
   {
     category: 'Cloud & Quality Gate',
     subtitle: 'Build terotomasi & anti-regression',
     items: [
-      { name: 'GitHub Actions Runner', role: 'Offload render Chromium headless bebas OOM' },
-      { name: 'Vite + TypeScript + SSR', role: 'Prerendering portofolio statis cepat di Vercel' },
-      { name: 'Playwright Verification', role: 'Uji tampilan multi-viewport 375px hingga 1280px' },
-      { name: 'WCAG AA Contrast Gate', role: 'Validasi rasio kontras warna di mode dark & light' },
+      { name: 'GitHub Actions Runner', role: 'Offload render Chromium headless bebas OOM', icon: '/images/tools/githubactions.svg' },
+      { name: 'Vite + TypeScript + SSR', role: 'Prerendering portofolio statis cepat di Vercel', icon: '/images/tools/vite.svg' },
+      { name: 'Playwright Verification', role: 'Uji tampilan multi-viewport 375px hingga 1280px', icon: '/images/tools/playwright.svg' },
+      { name: 'WCAG AA Contrast Gate', role: 'Validasi rasio kontras warna di mode dark & light', icon: '/images/tools/typescript.svg' },
     ],
   },
 ];

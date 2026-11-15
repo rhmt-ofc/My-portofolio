@@ -109,7 +109,8 @@ Loaded locally from `/fonts/` with `font-display: swap`:
 
 ## 7. Iconography & Media Rules
 
-- **Icon library:** `lucide-react` exclusively (`ArrowLeft`, `ArrowRight`, `ArrowUpRight`, `Play`, `Pause`, `Volume2`, `VolumeX`, `RotateCcw`, `Check`, `Copy`, `Sun`, `Moon`, `Menu`, etc.).
+- **UI Chrome & Interactive Controls:** `lucide-react` exclusively for navigation, actions, and media controls (`ArrowLeft`, `ArrowRight`, `ArrowUpRight`, `Play`, `Pause`, `Volume2`, `VolumeX`, `RotateCcw`, `Check`, `Copy`, `Sun`, `Moon`, `Menu`, `Workflow`, `Terminal`).
+- **Official Brand & Stack Logos (Mandatory):** Every named platform, runtime, cloud runner, and AI model in workflow nodes, tool chips, stage tabs, and stack matrices MUST use its authentic official brand SVG/PNG asset from `/public/images/tools/` (`telegram.svg`, `bash.svg`, `ubuntu.svg`, `antigravity.svg`, `gemini.svg`, `ffmpeg.svg`, `remotion.svg`, `githubactions.svg`, `pm2.svg`, `playwright.svg`, `github.svg`, `google-ai-studio.png`, etc.). Never substitute generic wireframe `lucide-react` icons for real platform logos.
 - **Zero Emoji Icons:** Never place Unicode/system emojis inside buttons, cards, badges, or headings.
 - **Video Showcase Asset:** Real `1080x1920` MP4 output (`/videos/agentic-ops-demo.mp4` + `/videos/agentic-ops-thumb.jpg`) in an `aspect-ratio: 9 / 16` phone viewport container with synced timeline chapter triggers.
 

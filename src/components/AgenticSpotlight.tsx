@@ -1,24 +1,32 @@
 import type { MouseEvent } from 'react';
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Cpu,
-  Film,
-  MessageSquare,
-  Terminal,
-  Workflow,
-} from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Workflow } from 'lucide-react';
 
 interface AgenticSpotlightProps {
   onNavigate?: (path: string) => void;
 }
 
-const WORKFLOW_NODES = [
+interface DetailPart {
+  icon?: string;
+  text: string;
+}
+
+interface WorkflowNode {
+  id: string;
+  title: string;
+  icon: string;
+  detailParts: readonly DetailPart[];
+  portIn: boolean;
+  portOut: boolean;
+  portTop: boolean;
+  portBottom: boolean;
+}
+
+const WORKFLOW_NODES: readonly WorkflowNode[] = [
   {
     id: '01',
     title: 'Telegram Trigger',
-    detail: 'Prompt Input',
-    Icon: MessageSquare,
+    icon: '/images/tools/telegram.svg',
+    detailParts: [{ text: 'Prompt Input' }],
     portIn: false,
     portOut: true,
     portTop: false,
@@ -27,8 +35,8 @@ const WORKFLOW_NODES = [
   {
     id: '02',
     title: 'SSH Bridge',
-    detail: 'VPS-1 to VPS-2',
-    Icon: Terminal,
+    icon: '/images/tools/bash.svg',
+    detailParts: [{ icon: '/images/tools/ubuntu.svg', text: 'VPS-1 to VPS-2' }],
     portIn: true,
     portOut: false,
     portTop: false,
@@ -37,8 +45,12 @@ const WORKFLOW_NODES = [
   {
     id: '03',
     title: 'AGY & Audio Sync',
-    detail: 'Gemini + FFmpeg',
-    Icon: Cpu,
+    icon: '/images/tools/antigravity.svg',
+    detailParts: [
+      { icon: '/images/tools/gemini.svg', text: 'Gemini' },
+      { text: '+' },
+      { icon: '/images/tools/ffmpeg.svg', text: 'FFmpeg' },
+    ],
     portIn: false,
     portOut: true,
     portTop: true,
@@ -47,32 +59,52 @@ const WORKFLOW_NODES = [
   {
     id: '04',
     title: 'Remotion Cloud',
-    detail: '1080×1920 MP4',
-    Icon: Film,
+    icon: '/images/tools/remotion.svg',
+    detailParts: [{ icon: '/images/tools/githubactions.svg', text: '1080×1920 MP4' }],
     portIn: true,
     portOut: false,
     portTop: false,
     portBottom: false,
   },
-] as const;
-
-type WorkflowNode = (typeof WORKFLOW_NODES)[number];
+];
 
 function WorkflowNodeCard({ node }: { node: WorkflowNode }) {
-  const { Icon } = node;
   return (
     <div className="ae-n8n-node">
       {node.portIn && <span className="ae-n8n-port ae-n8n-port-in" aria-hidden="true" />}
       {node.portTop && <span className="ae-n8n-port ae-n8n-port-top" aria-hidden="true" />}
       <span className="ae-n8n-node-icon" aria-hidden="true">
-        <Icon size={16} />
+        <img
+          className="ae-n8n-brand-logo"
+          src={node.icon}
+          alt=""
+          width={22}
+          height={22}
+          decoding="async"
+        />
       </span>
       <div className="ae-n8n-node-meta">
         <div className="ae-n8n-node-head">
           <strong>{node.title}</strong>
           <span>{node.id}</span>
         </div>
-        <small>{node.detail}</small>
+        <small className="ae-n8n-detail">
+          {node.detailParts.map((part, idx) => (
+            <span className="ae-n8n-detail-part" key={`${node.id}-${idx}`}>
+              {part.icon && (
+                <img
+                  className="ae-n8n-detail-logo"
+                  src={part.icon}
+                  alt=""
+                  width={13}
+                  height={13}
+                  decoding="async"
+                />
+              )}
+              <span>{part.text}</span>
+            </span>
+          ))}
+        </small>
       </div>
       {node.portOut && <span className="ae-n8n-port ae-n8n-port-out" aria-hidden="true" />}
       {node.portBottom && <span className="ae-n8n-port ae-n8n-port-bottom" aria-hidden="true" />}
