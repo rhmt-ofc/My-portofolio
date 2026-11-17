@@ -14,23 +14,11 @@ export default function ElectricSpinnerMark({ progress }: Props) {
         <Mark className="electric-avatar" />
       </div>
 
-      {/* GPU-composited 3D Rutherford-Bohr Atomic Orbit system with active orbiting electrons */}
+      {/* GPU-composited 3D electric plasma rings - 100% compositor, zero SVG raster cost */}
       <div className="electric-rings-cluster" aria-hidden="true">
-        <div className="electric-ring-orbit orbit-primary">
-          <div className="electric-electron-track track-alpha">
-            <span className="electric-electron electron-alpha" />
-          </div>
-        </div>
-        <div className="electric-ring-orbit orbit-secondary">
-          <div className="electric-electron-track track-beta">
-            <span className="electric-electron electron-beta" />
-          </div>
-        </div>
-        <div className="electric-ring-orbit orbit-tertiary">
-          <div className="electric-electron-track track-gamma">
-            <span className="electric-electron electron-gamma" />
-          </div>
-        </div>
+        <div className="electric-ring-orbit orbit-primary" />
+        <div className="electric-ring-orbit orbit-secondary" />
+        <div className="electric-ring-orbit orbit-tertiary" />
       </div>
 
       {/* Reticle / HUD lock accent */}
