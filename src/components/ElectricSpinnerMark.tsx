@@ -9,16 +9,28 @@ export default function ElectricSpinnerMark({ progress }: Props) {
 
   return (
     <div className={`electric-spinner-stage ${isResolved ? 'is-resolved' : 'is-charging'}`}>
-      {/* Center PP Dev Icon - rendered underneath */}
+      {/* Center PP Dev Icon - Nucleus */}
       <div className="electric-core">
         <Mark className="electric-avatar" />
       </div>
 
-      {/* GPU-composited 3D electric plasma rings - 100% compositor, zero SVG raster cost */}
+      {/* GPU-composited 3D Rutherford-Bohr Atomic Orbit system with active orbiting electrons */}
       <div className="electric-rings-cluster" aria-hidden="true">
-        <div className="electric-ring-orbit orbit-primary" />
-        <div className="electric-ring-orbit orbit-secondary" />
-        <div className="electric-ring-orbit orbit-tertiary" />
+        <div className="electric-ring-orbit orbit-primary">
+          <div className="electric-electron-track track-alpha">
+            <span className="electric-electron electron-alpha" />
+          </div>
+        </div>
+        <div className="electric-ring-orbit orbit-secondary">
+          <div className="electric-electron-track track-beta">
+            <span className="electric-electron electron-beta" />
+          </div>
+        </div>
+        <div className="electric-ring-orbit orbit-tertiary">
+          <div className="electric-electron-track track-gamma">
+            <span className="electric-electron electron-gamma" />
+          </div>
+        </div>
       </div>
 
       {/* Reticle / HUD lock accent */}
@@ -26,3 +38,4 @@ export default function ElectricSpinnerMark({ progress }: Props) {
     </div>
   );
 }
+

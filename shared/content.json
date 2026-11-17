@@ -658,6 +658,29 @@
       "banner": "/images/works/repoflow-banner.webp"
     },
     {
+      "id": "e-rekap",
+      "name": "E-Rekap Siswa (XII Class)",
+      "category": "Productivity",
+      "url": "https://github.com/rhmt-ofc/xiiclass",
+      "description": "Sistem Informasi Rekap Kehadiran Siswa Bulanan berbasis web modern dengan visualisasi status presensi harian (Hadir, Terlambat, Izin, Sakit, Alpa), rekap persentase otomatis, filter per kelas, quick-mark harian, dan ekspor laporan CSV.",
+      "problem": "Pencatatan presensi siswa di buku absen fisik rawan rusak atau terselip, memakan waktu lama saat menghitung persentase kehadiran bulanan, dan menyulitkan guru dalam rekapitulasi evaluasi kelas.",
+      "exploration": "Membangun dashboard presensi interaktif dengan React 18, Tailwind CSS v4, Lucide Icons, dan manajemen state lokal (localStorage) yang dilengkapi kalkulasi rasio kehadiran real-time dan generator berkas CSV UTF-8.",
+      "outcome": "Aplikasi presensi kelas XII yang responsif, intuitif, dan siap digunakan para wali kelas/guru untuk memantau kedisiplinan siswa serta mengunduh laporan bulanan secara instan.",
+      "ecosystem": [
+        "React",
+        "Tailwind CSS",
+        "Vite",
+        "Lucide React",
+        "JavaScript",
+        "HTML5"
+      ],
+      "summary": "Dashboard rekap presensi siswa bulanan dengan kalkulasi persentase otomatis & ekspor CSV.",
+      "status": "LIVE_VERIFIED",
+      "type": "work",
+      "visualType": "illustrative",
+      "banner": "/images/works/e-rekap-banner.webp"
+    },
+    {
       "id": "pixcraft",
       "name": "Pixcraft Studio",
       "category": "AI Tools",

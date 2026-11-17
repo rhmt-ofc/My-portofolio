@@ -509,6 +509,7 @@ body {
   border-radius: 22px;
   padding: 12px;
   box-shadow: 0 22px 54px var(--shadow);
+  transform: translateZ(0);
 }
 
 .ae-video-viewport {
@@ -518,6 +519,8 @@ body {
   border-radius: 14px;
   overflow: hidden;
   background: var(--bg);
+  transform: translateZ(0);
+  contain: paint layout;
 }
 
 .ae-video-el {
@@ -525,6 +528,7 @@ body {
   height: 100%;
   display: block;
   object-fit: cover;
+  transform: translateZ(0);
 }
 
 .ae-video-controls {

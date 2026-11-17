@@ -61,6 +61,7 @@ export default function AgenticEnginePage({ onNavigate }: AgenticEnginePageProps
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const [currentTime, setCurrentTime] = useState(0);
+  const lastTimeRef = useRef(0);
   const [duration, setDuration] = useState(70.1);
   const [videoError, setVideoError] = useState(false);
 
@@ -530,7 +531,13 @@ export default function AgenticEnginePage({ onNavigate }: AgenticEnginePageProps
                       const d = e.currentTarget.duration;
                       if (Number.isFinite(d) && d > 0) setDuration(d);
                     }}
-                    onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
+                    onTimeUpdate={(e) => {
+                      const t = e.currentTarget.currentTime;
+                      if (Math.abs(t - lastTimeRef.current) >= 0.25 || t === 0 || t >= duration) {
+                        lastTimeRef.current = t;
+                        setCurrentTime(t);
+                      }
+                    }}
                     onError={() => setVideoError(true)}
                   />
                   {videoError && (

@@ -212,7 +212,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 .anime-number{position:absolute;top:11px;left:11px;padding:7px 9px;border-radius:4px;background:#0c1421c7;color:#eff3fa;font:500 7px Space,sans-serif;letter-spacing:.6px;border:1px solid #ffffff42;max-width:calc(100% - 22px)}
 .anime-label{padding:17px 12px 0}.anime-label>span{font:500 9px Space,sans-serif;letter-spacing:.7px;color:var(--quiet)}.anime-label h3{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:23px;letter-spacing:-.8px;margin:6px 0 9px}.anime-label h3 svg{color:var(--quiet);width:16px}.anime-label p{font-size:11px;line-height:1.7;color:var(--muted)}
 .video-banner{position:relative;aspect-ratio:16/9;margin-top:38px;border:1px solid var(--line-strong);border-radius:9px;overflow:hidden;background:#0d1118;isolation:isolate}
-.cote-frame{position:absolute;inset:0;overflow:hidden}.video-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}.video-poster.poster-hidden{opacity:0;pointer-events:none}.cote-video{position:absolute;top:50%;left:50%;width:56.25%;height:177.7778%;max-width:none;object-fit:cover}
+.cote-frame{position:absolute;inset:0;overflow:hidden}.video-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}.video-poster.poster-hidden{opacity:0;pointer-events:none}.cote-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:translateZ(0)}
 .video-title{position:absolute;top:0;left:0;right:0;padding:30px 28px 65px;background:linear-gradient(#080d17c9,transparent);transform:translateY(-100%);opacity:0;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s;pointer-events:none;color:#f4f7fb}.video-title-visible{transform:none;opacity:1}.video-title h3{font-size:clamp(17px,2.8vw,34px);letter-spacing:-.9px}
 .video-audio{position:absolute;right:20px;bottom:20px;display:grid;place-items:center;width:44px;height:44px;background:#0b121bcc;color:#fff;border:1px solid #ffffff55;border-radius:50%;z-index:4}.video-status{position:absolute;bottom:25px;left:25px;font-size:11px;background:#0009;color:#fff;padding:8px 10px;border-radius:5px}
 .royal-scene{position:relative;display:grid;grid-template-columns:minmax(200px,.52fr) 1fr;align-items:center;gap:8%;margin-top:26px;border:1px solid var(--line-strong);border-radius:9px;overflow:hidden;background:var(--surface)}
@@ -1249,12 +1249,11 @@ html[data-motion=off] .work-visual-button{transform:none}
 
 .electric-rings-cluster {
   position: absolute;
-  inset: -18px;
+  inset: -16px;
   border-radius: 50%;
   pointer-events: none;
-  filter: drop-shadow(0 0 10px rgba(216, 187, 146, 0.45));
   transform-style: preserve-3d;
-  contain: strict;
+  perspective: 600px;
   z-index: 5;
 }
 
@@ -1262,54 +1261,96 @@ html[data-motion=off] .work-visual-button{transform:none}
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  --ring-w: 2.8px;
-  border: var(--ring-w) solid transparent;
-  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
-          mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-          mask-composite: exclude;
-  background: conic-gradient(
-    from 0deg,
-    #d8bb92,
-    transparent 18%,
-    #ffffff 38%,
-    #b45309 58%,
-    transparent 72%,
-    #d8bb92 88%,
-    transparent
-  ) border-box;
-  contain: strict;
+  border: 1.5px solid rgba(216, 187, 146, 0.4);
+  box-shadow: 0 0 10px rgba(216, 187, 146, 0.2), inset 0 0 10px rgba(216, 187, 146, 0.15);
+  transform-style: preserve-3d;
+  pointer-events: none;
 }
 
 .orbit-primary {
-  animation: electric-orbit-a 3.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  transform: rotateZ(32deg) rotateX(68deg);
+  animation: electric-precession-a 12s ease-in-out infinite alternate;
 }
 
 .orbit-secondary {
-  inset: 4px;
-  background: conic-gradient(
-    from 180deg,
-    #ffffff,
-    transparent 22%,
-    #d8bb92 48%,
-    transparent 68%,
-    #f1f3f6 84%,
-    transparent
-  ) border-box;
-  animation: electric-orbit-b 4.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  inset: 2px;
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.2), inset 0 0 10px rgba(255, 255, 255, 0.15);
+  transform: rotateZ(-32deg) rotateX(68deg);
+  animation: electric-precession-b 14s ease-in-out infinite alternate;
 }
 
 .orbit-tertiary {
-  inset: -4px;
-  opacity: 0.75;
-  background: conic-gradient(
-    from 90deg,
-    #c5a275,
-    transparent 30%,
-    #ffffff 52%,
-    transparent
-  ) border-box;
-  animation: electric-orbit-c 5.6s linear infinite;
+  inset: -2px;
+  border-color: rgba(197, 162, 117, 0.35);
+  box-shadow: 0 0 10px rgba(197, 162, 117, 0.2), inset 0 0 10px rgba(197, 162, 117, 0.15);
+  transform: rotateZ(90deg) rotateX(68deg);
+  animation: electric-precession-c 16s ease-in-out infinite alternate;
+}
+
+/* Revolving electron carrier & particle bead */
+.electric-electron-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  transform-style: preserve-3d;
+}
+
+.track-alpha {
+  animation: electric-electron-spin 2.2s linear infinite;
+}
+
+.track-beta {
+  animation: electric-electron-spin 2.9s linear infinite reverse;
+}
+
+.track-gamma {
+  animation: electric-electron-spin 3.6s linear infinite;
+}
+
+.electric-electron {
+  position: absolute;
+  top: -4px;
+  left: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 8px 2px #ffffff, 0 0 14px 4px #d8bb92, 0 0 22px 6px rgba(216, 187, 146, 0.65);
+  pointer-events: none;
+}
+
+.electron-beta {
+  top: -3.5px;
+  left: calc(50% - 3.5px);
+  width: 7px;
+  height: 7px;
+  box-shadow: 0 0 8px 2px #ffffff, 0 0 14px 4px #f1f3f6, 0 0 20px 5px rgba(241, 243, 246, 0.65);
+}
+
+.electron-gamma {
+  top: -3px;
+  left: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  box-shadow: 0 0 6px 2px #ffffff, 0 0 12px 3px #c5a275, 0 0 18px 4px rgba(197, 162, 117, 0.55);
+}
+
+.electric-spinner-stage.is-resolved .track-alpha {
+  animation-duration: 0.8s;
+}
+
+.electric-spinner-stage.is-resolved .track-beta {
+  animation-duration: 1.0s;
+}
+
+.electric-spinner-stage.is-resolved .track-gamma {
+  animation-duration: 1.2s;
+}
+
+.electric-spinner-stage.is-resolved .electric-ring-orbit {
+  border-color: rgba(216, 187, 146, 0.85);
+  box-shadow: 0 0 18px rgba(216, 187, 146, 0.6);
 }
 
 .electric-reticle {
@@ -1328,21 +1369,24 @@ html[data-motion=off] .work-visual-button{transform:none}
   animation: electric-reticle-lock 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-@keyframes electric-orbit-a {
-  0% { transform: rotateY(0deg) rotateX(25deg) rotateZ(0deg) scale(0.98); }
-  50% { transform: rotateY(180deg) rotateX(65deg) rotateZ(180deg) scale(1.08); }
-  100% { transform: rotateY(360deg) rotateX(25deg) rotateZ(360deg) scale(0.98); }
+@keyframes electric-electron-spin {
+  from { transform: rotateZ(0deg); }
+  to { transform: rotateZ(360deg); }
 }
 
-@keyframes electric-orbit-b {
-  0% { transform: rotateY(180deg) rotateX(-35deg) rotateZ(90deg) scale(1.06); }
-  50% { transform: rotateY(0deg) rotateX(-75deg) rotateZ(270deg) scale(0.96); }
-  100% { transform: rotateY(-180deg) rotateX(-35deg) rotateZ(450deg) scale(1.06); }
+@keyframes electric-precession-a {
+  0% { transform: rotateZ(28deg) rotateX(64deg); }
+  100% { transform: rotateZ(38deg) rotateX(72deg); }
 }
 
-@keyframes electric-orbit-c {
-  0% { transform: rotateZ(0deg) rotateX(15deg); }
-  100% { transform: rotateZ(360deg) rotateX(15deg); }
+@keyframes electric-precession-b {
+  0% { transform: rotateZ(-28deg) rotateX(72deg); }
+  100% { transform: rotateZ(-38deg) rotateX(64deg); }
+}
+
+@keyframes electric-precession-c {
+  0% { transform: rotateZ(85deg) rotateX(65deg); }
+  100% { transform: rotateZ(95deg) rotateX(71deg); }
 }
 
 @keyframes electric-reticle-spin {
