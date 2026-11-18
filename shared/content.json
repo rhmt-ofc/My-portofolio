@@ -629,6 +629,19 @@
           "label": "Reddit"
         }
       ]
+    },
+    {
+      "name": "Hidz Dev",
+      "handle": "hidzdev",
+      "avatar": "Hidz.png",
+      "role": "",
+      "socials": [
+        {
+          "platform": "website",
+          "url": "https://hidz.my.id",
+          "label": "Website"
+        }
+      ]
     }
   ],
   "PROJECTS": [
