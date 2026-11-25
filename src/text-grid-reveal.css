@@ -1,0 +1,15 @@
+.text-reveal {
+  opacity: 0;
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--tr-delay, 0ms);
+}
+
+.text-reveal[data-revealed="true"] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-reveal {
+    opacity: 1;
+    transition: none;
+  }
+}

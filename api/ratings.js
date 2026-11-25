@@ -65,6 +65,7 @@ export function validateRating(body) {
   const name=body.name.normalize('NFC').trim().replace(/\s+/g,' '),comment=optionalComment.normalize('NFC').trim();
   if(!name||name.length>50||comment.length>600||CONTROL.test(name+comment)||!UUID.test(body.client||'')||!UUID.test(body.requestId||'')||typeof body.challenge!=='string')return null;
   if(typeof body.website!=='string'||body.website!=='')return null;
+  if(/[<>]/.test(name)||/[<>]/.test(comment))return null;
   return {name,comment,stars:body.stars,client:body.client.toLowerCase(),requestId:body.requestId.toLowerCase(),challenge:body.challenge};
 }
 const hmac=(secret,value)=>createHmac('sha256',secret).update(value).digest('hex');
@@ -83,7 +84,12 @@ export function validChallenge(token,secret,ip,client,now) {
   const expected=Buffer.from(hmac(secret,`${ip}|${client}|${timestamp}.${nonce}`),'hex');return timingSafeEqual(expected,Buffer.from(signature,'hex'));
 }
 function publicReview(raw) {
-  try {const r=typeof raw==='string'?JSON.parse(raw):raw;if(!r||!UUID.test(r.id||'')||typeof r.name!=='string'||!r.name||r.name.length>50||typeof r.comment!=='string'||r.comment.length>600||!Number.isInteger(r.stars)||r.stars<1||r.stars>5||!Number.isFinite(Date.parse(r.createdAt)))return null;return {id:r.id,name:r.name,comment:r.comment,stars:r.stars,createdAt:r.createdAt};}catch{return null;}
+  try {
+    const r=typeof raw==='string'?JSON.parse(raw):raw;
+    if(!r||!UUID.test(r.id||'')||typeof r.name!=='string'||!r.name||r.name.length>50||typeof r.comment!=='string'||r.comment.length>600||!Number.isInteger(r.stars)||r.stars<1||r.stars>5||!Number.isFinite(Date.parse(r.createdAt)))return null;
+    if(/[<>]/.test(r.name)||/[<>]/.test(r.comment))return null;
+    return {id:r.id,name:r.name,comment:r.comment,stars:r.stars,createdAt:r.createdAt};
+  }catch{return null;}
 }
 export function createRatingsHandler({fetchImpl=fetch,now=Date.now,env=process.env}={}) {
   async function evaluate(script,keys,args=[]) {

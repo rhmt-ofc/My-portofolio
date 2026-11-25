@@ -117,7 +117,8 @@ export default function Ratings({paused=false}:{paused?:boolean}){
         throw new Error(body.error||'Rating belum dapat dimuat.');
       }
       if(!Array.isArray(body.reviews)||typeof body.challenge!=='string')throw new Error('Rating belum dapat dimuat.');
-      setSnapshot(body);
+      const cleanReviews = (body.reviews as Review[]).filter(r => !/[<>]/.test(r.name || "") && !/[<>]/.test(r.comment || ""));
+      setSnapshot({ ...body, count: cleanReviews.length, reviews: cleanReviews });
       if(body.replies && typeof body.replies === 'object') {
         setReplies(prev => ({ ...prev, ...body.replies }));
       }

@@ -654,7 +654,7 @@ html[data-theme="light"] {
 }
 
 /* Responsive Mobile Tuning (zero costly mobile blur/drop-shadow filter passes) */
-@media (max-width: 768px) {
+@media (max-width: 768px), (pointer: coarse) {
   .rhombus-wing {
     width: 24px;
     height: 68px;

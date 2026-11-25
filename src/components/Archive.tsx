@@ -84,7 +84,7 @@ export default function Archive({ onNavigate }: { onNavigate?: (path: string) =>
       {selection.map((work, i) => <article className={`work-card ${visiblePosition === i ? 'shelf-current' : ''}`} key={work.id}>
         <button className="work-visual-button" onClick={() => open(work)} aria-label={`Baca cerita ${work.name}`}><WorkCover work={work}/><span className="work-open"><ArrowUpRight size={22}/></span></button>
         <div className="work-meta"><span>{String(i + 1).padStart(2, '0')} / {work.category}</span><span>{statusLabels[work.status]}</span></div>
-        <button className="work-title" onClick={() => open(work)}><h3><WorkFavicon url={work.url} icon={work.icon} title={work.name}/><span>{work.name}</span></h3><ArrowUpRight size={18}/></button>
+        <button className="work-title" onClick={() => open(work)}><h3><span>{work.name}</span></h3><ArrowUpRight size={18}/></button>
         <p>{work.summary}</p>
         {work.url && <a className="visit-button card-visit" href={work.url} target="_blank" rel="noopener noreferrer"><span>Website</span><ArrowUpRight size={15}/></a>}
       </article>)}</div>
@@ -93,7 +93,7 @@ export default function Archive({ onNavigate }: { onNavigate?: (path: string) =>
       <div className="archive-bottom"><span>Semua {PROJECTS.length} proyek tetap di arsip.</span><span className="micro-note">BUKA COVER / DESKRIPSI & STACK</span></div>
       {active && <Modal label={active.name} onClose={close} className="work-modal">
         <WorkCover work={active} isModal={true} />
-        <h2><WorkFavicon url={active.url} icon={active.icon} title={active.name}/><span>{active.name}</span></h2>
+        <h2><span>{active.name}</span></h2>
         <p className="modal-summary">{active.description}</p>
         <div className="work-stack"><strong>Stack:</strong><div className="tag-list">{active.ecosystem.map(t => <span key={t}>{t}</span>)}</div></div>
         {active.url && <div className="work-actions"><VisitButton href={active.url}/></div>}
