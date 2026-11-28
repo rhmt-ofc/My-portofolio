@@ -651,9 +651,9 @@
       "category": "Utilities",
       "url": "https://meld-web-chi.vercel.app",
       "description": "Meld Music adalah web music player & pemutar audio Android modern berkinerja tinggi yang dikembangkan di bawah naungan RHMT OFC. Menghadirkan katalog musik global, lirik karaoke tersinkronisasi kata per kata, offline audio caching, Studio Pembuat Video & Kartu Lirik Canvas 60fps dengan ekspor MP4/WebM, audio visualizer dinamis, serta rilis resmi berkas mandiri Android APK (v2.1.0) dengan pemutaran latar belakang penuh.",
-      "problem": "Banyak web player musik mobile yang otomatis terhenti saat layar mati atau tombol home ditekan karena restriksi background play Chromium Mobile, serta minimnya sarana membuat video kutipan lirik musik beranimasi siap unggah ke media sosial.",
-      "exploration": "Merancang arsitektur ganda: Progressive Web App dengan Canvas 60fps Studio (audio visualizer, word-by-word karaoke highlight, MediaRecorder export), Zero-VPS load streaming, serta membangun versi native Android APK (v2.1.0) mandiri dengan foreground service audio playback untuk pemutaran tanpa jeda di latar belakang HP.",
-      "outcome": "Aplikasi live production di Vercel (meld-web-chi.vercel.app) dan rilis publik aplikasi Android APK (meld-music-rhmt.apk, 9.7 MB) dengan fitur pembuatan video lirik dinamis, audio waveform real-time, dan manajemen playlist lokal.",
+      "problem": "Eksplorasi pembuatan aplikasi yang fungsional dan relevan.",
+      "exploration": "Pengembangan fitur dan alur kerja menggunakan teknologi modern.",
+      "outcome": "Tercatat sebagai bagian dari portofolio karya mandiri.",
       "ecosystem": [
         "React",
         "TypeScript",
@@ -664,12 +664,12 @@
         "Vercel",
         "GitHub"
       ],
-      "summary": "Web music player modern & aplikasi Android APK dengan synced karaoke lyrics, Canvas Video Studio, dan background audio.",
+      "summary": "Meld Music adalah web music player & pemutar audio Android modern berkinerja tinggi yang dikembangka",
       "status": "LIVE_VERIFIED",
       "type": "work",
       "visualType": "illustrative",
       "icon": "https://meld-web-chi.vercel.app/favicon.svg",
-      "banner": "/images/works/meld-music-banner.webp"
+      "banner": "https://meld-web-chi.vercel.app/og-banner.png"
     },
     {
       "id": "repo-flow",
