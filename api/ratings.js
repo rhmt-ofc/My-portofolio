@@ -7,7 +7,7 @@ local function hit(key, window)
   return n
 end
 if hit(KEYS[1],60000)>60 or hit(KEYS[2],60000)>500 then return {0,0,0,{},60000} end
-return {1,tonumber(redis.call('HGET',KEYS[3],'sum') or '0'),tonumber(redis.call('HGET',KEYS[3],'count') or '0'),redis.call('LRANGE',KEYS[4],0,19),0}
+return {1,tonumber(redis.call('HGET',KEYS[3],'sum') or '0'),tonumber(redis.call('HGET',KEYS[3],'count') or '0'),redis.call('LRANGE',KEYS[4],0,99),0}
 `;
 export const WRITE_SCRIPT = `
 local function typ(key)
