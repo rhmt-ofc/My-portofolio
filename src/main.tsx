@@ -9,6 +9,7 @@ import './quantum-svg.css';
 import './agentic-engine.css';
 import './archive-ring.css';
 import './text-grid-reveal.css';
+import './agentic-hero.css';
 const root = document.getElementById('root')!;
 const app = <React.StrictMode><RootRouter/></React.StrictMode>;
 if (root.children.length > 0) hydrateRoot(root, app); else createRoot(root).render(app);
