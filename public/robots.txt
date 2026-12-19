@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /api/
-Sitemap: https://rhmt.biz.id/sitemap.xml
+Sitemap: https://www.rhmt.biz.id/sitemap.xml
 
 # AI crawlers: diizinkan eksplisit
 User-agent: GPTBot
