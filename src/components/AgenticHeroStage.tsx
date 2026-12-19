@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type PointerEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
 
 interface AgenticHeroStageProps {
   paused?: boolean;
@@ -6,35 +6,69 @@ interface AgenticHeroStageProps {
 
 export default function AgenticHeroStage({ paused = false }: AgenticHeroStageProps) {
   const stageRef = useRef<HTMLDivElement>(null);
-  const [introDone, setIntroDone] = useState(
-    () => typeof document !== 'undefined' && document.documentElement.dataset.intro !== 'on'
-  );
-  const [inView, setInView] = useState(false);
+  const lastTapRef = useRef<number>(0);
+  const rafRef = useRef<number>(0);
+  const raf2Ref = useRef<number>(0);
 
-  const entered = paused || (introDone && inView);
+  // Always start false so we wait for SplashScreen's rhmt:intro-complete on every page load/refresh
+  const [introDone, setIntroDone] = useState(false);
+  const [inView, setInView] = useState(false);
+  const [resetting, setResetting] = useState(false);
+
+  const entered = paused || (!resetting && introDone && inView);
+
+  const replay = useCallback(() => {
+    if (paused) return;
+    cancelAnimationFrame(rafRef.current);
+    cancelAnimationFrame(raf2Ref.current);
+    setResetting(true);
+    setIntroDone(true);
+    setInView(true);
+
+    rafRef.current = requestAnimationFrame(() => {
+      // Force synchronous layout flush while transitions are disabled so all layers snap to initial state
+      void stageRef.current?.offsetWidth;
+      raf2Ref.current = requestAnimationFrame(() => {
+        setResetting(false);
+      });
+    });
+  }, [paused]);
+
+  useEffect(() => {
+    return () => {
+      cancelAnimationFrame(rafRef.current);
+      cancelAnimationFrame(raf2Ref.current);
+    };
+  }, []);
 
   useEffect(() => {
     if (paused) return;
 
-    const onIntroComplete = () => setIntroDone(true);
+    const onIntroComplete = () => {
+      // Trigger a fresh entrance right when the splash screen clears
+      replay();
+    };
 
-    if (typeof document !== 'undefined' && document.documentElement.dataset.intro !== 'on') {
-      setIntroDone(true);
-    }
     window.addEventListener('rhmt:intro-complete', onIntroComplete);
 
-    // Fallback in case splash screen event already fired or was skipped
-    const safety = setTimeout(() => {
-      if (typeof document === 'undefined' || document.documentElement.dataset.intro !== 'on') {
+    // If splash screen wasn't mounted (e.g. client-side route return), check after splash's mount effect
+    const noSplashCheck = setTimeout(() => {
+      if (typeof document !== 'undefined' && document.documentElement.dataset.intro !== 'on') {
         setIntroDone(true);
       }
-    }, 3200);
+    }, 220);
+
+    // Safety fallback in case splash screen never dispatches
+    const safety = setTimeout(() => {
+      setIntroDone(true);
+    }, 4500);
 
     return () => {
       window.removeEventListener('rhmt:intro-complete', onIntroComplete);
+      clearTimeout(noSplashCheck);
       clearTimeout(safety);
     };
-  }, [paused]);
+  }, [paused, replay]);
 
   useEffect(() => {
     if (paused) return;
@@ -54,7 +88,7 @@ export default function AgenticHeroStage({ paused = false }: AgenticHeroStagePro
           }
         }
       },
-      { threshold: 0.25 }
+      { threshold: 0.2 }
     );
     io.observe(el);
 
@@ -76,13 +110,27 @@ export default function AgenticHeroStage({ paused = false }: AgenticHeroStagePro
     stageRef.current.style.setProperty('--py', '0');
   }
 
+  function handlePointerUp(e: PointerEvent<HTMLDivElement>) {
+    if (paused || e.pointerType === 'mouse') return;
+    const now = performance.now();
+    if (now - lastTapRef.current <= 340) {
+      lastTapRef.current = 0;
+      replay();
+    } else {
+      lastTapRef.current = now;
+    }
+  }
+
   return (
     <div
       ref={stageRef}
-      className={`agentic-stage ${entered ? 'is-entered' : ''} ${paused ? 'is-static' : ''}`}
+      className={`agentic-stage ${entered ? 'is-entered' : ''} ${resetting ? 'is-resetting' : ''} ${paused ? 'is-static' : ''}`}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      aria-label="Kartu identitas interaktif Rohmatulloh (R_HMT OFC) — Agentic Developer"
+      onPointerUp={handlePointerUp}
+      onDoubleClick={replay}
+      title="Sentuh atau klik 2x untuk mengulang animasi"
+      aria-label="Kartu identitas interaktif Rohmatulloh (R_HMT OFC) — Agentic Developer (sentuh 2x untuk mengulang animasi)"
     >
       {/* Layer 1: Tilted Workspace IDE / Terminal Background */}
       <div className="as-workspace" aria-hidden="true">

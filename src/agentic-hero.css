@@ -50,6 +50,14 @@
   container-type: inline-size;
   isolation: isolate;
   user-select: none;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.agentic-stage.is-resetting,
+.agentic-stage.is-resetting * {
+  transition: none !important;
+  transition-delay: 0s !important;
 }
 
 [data-theme="light"] .agentic-stage {
