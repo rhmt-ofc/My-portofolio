@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
-import { RotateCcw } from 'lucide-react';
 
 interface AgenticHeroStageProps {
   paused?: boolean;
@@ -7,41 +6,60 @@ interface AgenticHeroStageProps {
 
 export default function AgenticHeroStage({ paused = false }: AgenticHeroStageProps) {
   const stageRef = useRef<HTMLDivElement>(null);
-  const [entered, setEntered] = useState(false);
-  const [replayKey, setReplayKey] = useState(0);
+  const [introDone, setIntroDone] = useState(
+    () => typeof document !== 'undefined' && document.documentElement.dataset.intro !== 'on'
+  );
+  const [inView, setInView] = useState(false);
+
+  const entered = paused || (introDone && inView);
 
   useEffect(() => {
-    if (paused) {
-      setEntered(true);
+    if (paused) return;
+
+    const onIntroComplete = () => setIntroDone(true);
+
+    if (typeof document !== 'undefined' && document.documentElement.dataset.intro !== 'on') {
+      setIntroDone(true);
+    }
+    window.addEventListener('rhmt:intro-complete', onIntroComplete);
+
+    // Fallback in case splash screen event already fired or was skipped
+    const safety = setTimeout(() => {
+      if (typeof document === 'undefined' || document.documentElement.dataset.intro !== 'on') {
+        setIntroDone(true);
+      }
+    }, 3200);
+
+    return () => {
+      window.removeEventListener('rhmt:intro-complete', onIntroComplete);
+      clearTimeout(safety);
+    };
+  }, [paused]);
+
+  useEffect(() => {
+    if (paused) return;
+    const el = stageRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setInView(true);
       return;
     }
 
-    let timer: ReturnType<typeof setTimeout> | null = null;
-    const triggerEnter = () => {
-      if (timer) clearTimeout(timer);
-      timer = setTimeout(() => setEntered(true), 60);
-    };
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setInView(true);
+            io.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold: 0.25 }
+    );
+    io.observe(el);
 
-    if (typeof document !== 'undefined' && document.documentElement.dataset.intro !== 'on') {
-      triggerEnter();
-    }
-
-    window.addEventListener('rhmt:intro-complete', triggerEnter);
-    // Fallback safety so stage never stays hidden
-    const safety = setTimeout(() => setEntered(true), 2400);
-
-    return () => {
-      window.removeEventListener('rhmt:intro-complete', triggerEnter);
-      if (timer) clearTimeout(timer);
-      clearTimeout(safety);
-    };
-  }, [paused, replayKey]);
-
-  function handleReplay() {
-    if (paused) return;
-    setEntered(false);
-    setReplayKey((k) => k + 1);
-  }
+    return () => io.disconnect();
+  }, [paused]);
 
   function handlePointerMove(e: PointerEvent<HTMLDivElement>) {
     if (paused || e.pointerType !== 'mouse' || !stageRef.current) return;
@@ -61,7 +79,6 @@ export default function AgenticHeroStage({ paused = false }: AgenticHeroStagePro
   return (
     <div
       ref={stageRef}
-      key={replayKey}
       className={`agentic-stage ${entered ? 'is-entered' : ''} ${paused ? 'is-static' : ''}`}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
@@ -179,7 +196,7 @@ export default function AgenticHeroStage({ paused = false }: AgenticHeroStagePro
             <circle cx="12" cy="12" r="4.5" stroke="#E1306C" strokeWidth="2.4" />
             <circle cx="17.5" cy="6.5" r="1.4" fill="#E1306C" />
           </svg>
-          <span>rhmt_ofc</span>
+          <span>rahmt_nhw</span>
         </span>
         <span className="as-social-sep" />
         <span className="as-social-item">
@@ -218,18 +235,6 @@ export default function AgenticHeroStage({ paused = false }: AgenticHeroStagePro
           Human × AI · 24/7 workflows
         </span>
       </div>
-
-      {!paused && (
-        <button
-          type="button"
-          className="as-replay-btn"
-          onClick={handleReplay}
-          aria-label="Putar ulang animasi masuk"
-          title="Replay animasi"
-        >
-          <RotateCcw size={13} />
-        </button>
-      )}
     </div>
   );
 }
