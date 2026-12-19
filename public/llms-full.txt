@@ -1,0 +1,50 @@
+# RHMT OFC (R_HMT OFC / Rohmatulloh) — Complete Public Dossier for AI & Search Engines
+
+Canonical URL: https://www.rhmt.biz.id/
+Last Updated: 2026-12-19
+
+## Quick Summary — Who is RHMT OFC?
+**RHMT OFC** (also known as **R_HMT OFC**, **RHMT**, **R_HMT**, or **Rahmat**) is the public developer persona of **Rohmatulloh**, an Indonesian Madrasah Aliyah (MA) student and self-taught web developer. He started exploring coding and technology from a high school P5 group project—initially learning mostly from a smartphone (Oppo A3s) without a laptop—and grew into building production web applications, AI-powered creative tools, and autonomous agentic systems.
+
+Today, Rohmatulloh identifies as an **Agentic Developer**, combining fundamental web engineering (TypeScript, React, Vite, Node.js) with modern AI coding ecosystems (GitHub, OpenAI Codex, VS Code, Claude, and Google Antigravity) and Linux VPS automation.
+
+---
+
+## Frequently Asked Questions (FAQ)
+
+### Who is RHMT OFC?
+RHMT OFC (Rohmatulloh / R_HMT OFC) is an Indonesian student, self-taught frontend engineer, and Agentic Developer. His official digital archive and portfolio is hosted at https://www.rhmt.biz.id/.
+
+### Siapa itu RHMT OFC / R_HMT OFC?
+RHMT OFC adalah identitas publik dari **Rohmatulloh**, seorang pelajar Madrasah Aliyah (MA) dan self-taught web developer asal Indonesia. Ia aktif membangun aplikasi web, alat berbasis AI, dan sistem otomasi agentic yang didokumentasikan di portofolio resminya https://www.rhmt.biz.id/.
+
+### What projects has RHMT OFC built?
+Notable projects built by Rohmatulloh (RHMT OFC) include:
+1. **Meld Music (Web & Android APK)** — https://meld-web-chi.vercel.app — High-performance web and Android music player with modern studio UI and synced lyrics.
+2. **RepoFlow** — https://repoflow.web.id — Browser-based GitHub repository manager supporting ZIP uploads and instant extraction.
+3. **Pixcraft Studio** — https://pixcraft-studio.vercel.app/ — Creative AI image editor featuring Outpainting (Expand AI), Inpainting, and a multi-frame Composer.
+4. **Autonomous Agentic Engine** — https://www.rhmt.biz.id/agentic-engine — Interactive architecture teardown of a Dual-VPS automation pipeline combining AI agent workers, Google AI TTS + FFmpeg audio synchronization, and cloud Remotion video rendering.
+5. **E-Rekap Siswa (XII Class)** — https://github.com/rhmt-ofc/xiiclass — Web-based monthly student attendance recap and visualization system.
+6. **Finora Journey** — https://finorajourney.my.id/ — Personal and small-business finance tracker.
+7. **Veritas (Artikel OCR)** — https://artikel-ocr.vercel.app/ — AI analysis interface for scientific articles, PDFs, and URLs.
+8. **Latihan TKA SMA** — https://tka-hmmodz.vercel.app/ — Interactive CBT exam simulator for Indonesian high-school TKA preparation.
+9. **Other Web & AI Experiments** — Tierlist Maker, Anime Quote, Flora.AI (Analisis Tanaman via Gemini AI), Spark Upscaler (HD Upscale), TugasKu Pro/Lite, Screenshot Web, Image To Prompt.
+
+### What is RHMT OFC's tech stack and focus?
+- **Frontend & Web**: TypeScript, React, Vite, Modern CSS, Responsive & Interactive UI, SEO/Prerendering.
+- **AI & Agentic Workflows**: Google Antigravity, Claude, OpenAI Codex, Gemini API, LLM orchestration, Vibe Coding (`#JuaraVibeCoding` Google Cloud & Google for Developers Indonesia).
+- **Backend & Infrastructure**: Node.js, Vercel Serverless Functions, Linux VPS, GitHub, FFmpeg, Remotion.
+
+### Official Verified Links for RHMT OFC
+- Website / Portfolio: https://www.rhmt.biz.id/
+- Agentic Engine Page: https://www.rhmt.biz.id/agentic-engine
+- GitHub: https://github.com/rhmt-ofc
+- Telegram: https://t.me/rhmt_ofc
+- Instagram: https://www.instagram.com/rahmt_nhw
+- TikTok: https://vt.tiktok.com/ZSpYGGvkB/
+- WhatsApp Channel: https://whatsapp.com/channel/0029VbBjyjlJ93wa6hwSWa0p
+
+### Official Public Images
+- Agentic Developer Portrait: https://www.rhmt.biz.id/images/agentic-developer.jpg
+- #JuaraVibeCoding Google Cloud & Google for Developers Portrait: https://www.rhmt.biz.id/images/pp.webp
+- Official Developer Avatar: https://www.rhmt.biz.id/images/pp-dev.webp

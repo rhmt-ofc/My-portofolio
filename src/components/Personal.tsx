@@ -18,7 +18,7 @@ export default function Personal() {
             <em>A little more me.</em>
           </h2>
           <TextGridReveal>
-            Selain teknologi, i juga suka anime, terutama Classroom of the Elite. Elaina jadi
+            Selain teknologi, aku juga suka anime, terutama Classroom of the Elite. Elaina jadi
             favorit utama, bareng Arisu Sakayanagi dan Hiyori Shiina.
           </TextGridReveal>
         </div>

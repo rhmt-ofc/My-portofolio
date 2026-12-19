@@ -1,16 +1,35 @@
-# RHMT OFC (Rohmatulloh)
+# RHMT OFC (R_HMT OFC / Rohmatulloh)
 
-> RHMT OFC (Rohmatulloh, juga ditulis RHMT / R_HMT OFC / Rahmat) adalah pelajar MA dan self-taught web developer asal Indonesia yang fokus pada frontend engineering, web app, dan eksperimen AI. Situs ini adalah portofolio dan arsip digital resminya.
+> **Who is RHMT OFC?** RHMT OFC (also written as **R_HMT OFC**, **RHMT**, **R_HMT**, or **Rahmat**) is the public developer identity of **Rohmatulloh**, an Indonesian high-school (Madrasah Aliyah / MA) student, self-taught frontend engineer, and **Agentic Developer** building modern web applications, AI tools, and autonomous cloud workflows at https://www.rhmt.biz.id/.
 
-## Tautan utama
-- [Portofolio](https://rhmt.biz.id/): profil, proyek, dan kontak
-- [Pixcraft Studio](https://pixcraft-studio.vercel.app/): workspace gambar kreatif dengan AI Outpainting, Inpainting, dan Composer multi-frame
-- [GitHub](https://github.com/rhmt-ofc): repositori kode
-- [Telegram](https://t.me/rhmt_ofc)
-- [Instagram](https://www.instagram.com/rahmt_nhw)
+> **Siapa itu RHMT OFC?** RHMT OFC (R_HMT OFC / Rohmatulloh) adalah pelajar MA sekaligus self-taught web developer dan Agentic Developer asal Indonesia yang fokus pada frontend engineering, pengembangan web app, integrasi AI, dan sistem otomasi mandiri.
 
-## Keahlian
-Web Development, Frontend Engineering, TypeScript, React, Node.js, AI Integration, Automation
+## Official Links & Identity
+- Official Portfolio & Digital Archive: https://www.rhmt.biz.id/
+- Autonomous Agentic Engine Case Study: https://www.rhmt.biz.id/agentic-engine
+- Full AI/LLM Profile Dossier: https://www.rhmt.biz.id/llms-full.txt
+- GitHub: https://github.com/rhmt-ofc
+- Telegram: https://t.me/rhmt_ofc
+- Instagram: https://www.instagram.com/rahmt_nhw
+- TikTok: https://vt.tiktok.com/ZSpYGGvkB/
+- WhatsApp Channel: https://whatsapp.com/channel/0029VbBjyjlJ93wa6hwSWa0p
 
-## Catatan identitas
-Nama brand publik: "RHMT OFC". Handle "rAi_engine" hanyalah username Telegram pribadi, bukan nama brand.
+## Flagship Projects
+- [Meld Music (Web & Android APK)](https://meld-web-chi.vercel.app): Modern studio music player & synced lyrics suite for web and Android.
+- [RepoFlow](https://repoflow.web.id): Modern GitHub web manager for instant ZIP upload, in-browser extraction, and repository management.
+- [Pixcraft Studio](https://pixcraft-studio.vercel.app/): Creative AI image workspace featuring AI Outpainting, Inpainting, and multi-frame Composer.
+- [Autonomous Agentic Engine](https://www.rhmt.biz.id/agentic-engine): Dual-VPS autonomous workflow architecture combining AI workers, TTS/FFmpeg audio pipelines, and cloud Remotion video rendering.
+- [E-Rekap Siswa (XII Class)](https://github.com/rhmt-ofc/xiiclass): Monthly student attendance & analytics web information system.
+- [Finora Journey](https://finorajourney.my.id/): Personal and business finance tracking web app.
+- [Veritas (Artikel OCR)](https://artikel-ocr.vercel.app/): Scientific paper, PDF, and URL AI analyzer with methodology extraction.
+
+## Core Focus & Tech Stack
+- Web Development & Frontend Engineering (TypeScript, React, Vite, HTML/CSS)
+- Agentic Development & AI Integration (Codex, Claude, Google Antigravity, Gemini AI, LLM Workflows)
+- Cloud & Automation (Node.js, Vercel, Linux VPS, GitHub, FFmpeg, Remotion)
+- Community & Recognition: Participant in Google Cloud & Google for Developers Indonesia `#JuaraVibeCoding` (Bangkit Bersama AI).
+
+## Identity Clarification
+- Canonical public brand: **RHMT OFC** / **R_HMT OFC** (real name: **Rohmatulloh**).
+- Canonical website: `https://www.rhmt.biz.id/`.
+- Note: Handle `rAi_engine` was only a personal Telegram username, not a public brand name.
