@@ -51,7 +51,7 @@ export default function PeopleAndCommunities() {
                       height={72}
                       className="flagship-avatar"
                     />
-                    <img className="community-wa-mark" src="/images/tools/whatsapp.svg" alt="WhatsApp" width="20" height="20" />
+                    <img className="community-wa-mark" src="/images/tools/whatsapp.svg" alt="WhatsApp" width="20" height="20" loading="lazy" decoding="async" />
                   </div>
                   <div>
                     <span className="flagship-tag">{flagship.title}</span>
@@ -84,7 +84,7 @@ export default function PeopleAndCommunities() {
                       height={idx === 0 ? 54 : 48}
                       className="sub-card-avatar"
                     />
-                    <img className="community-wa-mark-small" src="/images/tools/whatsapp.svg" alt="WhatsApp" width="16" height="16" />
+                    <img className="community-wa-mark-small" src="/images/tools/whatsapp.svg" alt="WhatsApp" width="16" height="16" loading="lazy" decoding="async" />
                   </div>
                   <div className="sub-card-title-box">
                     <span className="sub-card-category">{c.title}</span>

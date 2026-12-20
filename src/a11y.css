@@ -1,0 +1,170 @@
+/* Accessibility pass: readable microcopy, contrast, and touch targets. */
+.about-values>span,
+.archive-bottom>span,
+.ecosystem-tabs button,
+.filter-list button,
+.tool-row p,
+.anime-label>span,
+.anime-number,
+.chapter,
+.chat-footer,
+.chat-header small,
+.community summary small,
+.community-badge-pill,
+.community-heading .micro-note,
+.ecosystem-caption,
+.eyebrow,
+.flagship-tag,
+.footer-socials small,
+.hero-corner,
+.hero-eyebrow,
+.hero-inventory span,
+.orbit-tooltip,
+.archive-bottom .micro-note,
+.hero-identity div>span,
+.hero-identity strong,
+.hero-orbit-foot>a,
+.hero-orbit-foot>span,
+.hero-universe-note,
+.intro-copy .eyebrow,
+.intro-copy>span,
+.intro-progress-caption,
+.intro-progress-caption output small,
+.journey-device-note>span,
+.journey-module strong,
+.journey-module>span,
+.journey-step summary small,
+.lab-intro p.lab-note,
+.lab-signature span,
+.message-role,
+.modal .asset-note,
+.orbit-controls>span,
+.orbit-core>span,
+.owner-reply-date,
+.person-row small,
+.portrait-backplate>span,
+.portrait-caption>span,
+.portrait-exploring small,
+.portrait-exploring span,
+.portrait-glass figcaption span,
+.portrait-location div>span,
+.portrait-location strong,
+.pulse-date,
+.pulse-header,
+.rating-form label small,
+.rating-public-note,
+.review-example,
+.review-navigation>span,
+.ring-card-index,
+.ring-card-origin,
+.ring-hint,
+.royal-scene .eyebrow,
+.royal-scene p,
+.scroll-note,
+.section-heading .micro-note,
+.shelf-navigation>span,
+.shelf-track>span,
+.sub-card-category,
+.tag-list span,
+.tech-stack-footer>span,
+.tech-tile>span,
+.tech-tile>small,
+.tech-hub a>span,
+.video-status,
+.vnote-sep,
+.work-meta,
+.work-modal .micro-note {
+  font-size: 10px !important;
+}
+
+.chat-footer,
+.message-role,
+.person-row small,
+.community summary small,
+.work-meta,
+.tag-list span,
+.sub-card-category,
+.eyebrow,
+.chapter {
+  font-size: 11px !important;
+}
+
+/* Terminal mockup: decorative, keep code legible and raise comment contrast. */
+.as-code .cm {
+  color: #9ca3af;
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+  .brand,
+  .header-contact,
+  .owner-reply-toggle,
+  .sub-card-join,
+  .work-title,
+  .icon-button,
+  .modal-close,
+  .menu-button,
+  .video-audio,
+  .chat-form button,
+  .chat-prompts button,
+  .owner-auth-link {
+    min-height: 44px;
+  }
+
+  .brand,
+  .owner-reply-toggle,
+  .sub-card-join,
+  .icon-button,
+  .modal-close,
+  .menu-button,
+  .video-audio,
+  .chat-form button,
+  .chat-prompts button,
+  .ring-dot,
+  .shelf-navigation button,
+  .filter-list button,
+  .ecosystem-tabs button,
+  .video-controls>button {
+    min-width: 44px;
+  }
+
+  .orbit-node {
+    min-width: 52px;
+    min-height: 52px;
+  }
+
+  .work-title {
+    padding: 9px 8px;
+  }
+
+  .owner-reply-toggle {
+    padding: 10px 0;
+  }
+
+  .sub-card-join {
+    padding: 10px 0 !important;
+  }
+
+  .ring-dot {
+    width: 44px;
+    height: 44px;
+  }
+
+  .filter-list button,
+  .video-controls>button,
+  .ecosystem-tabs button {
+    min-height: 44px;
+  }
+
+  .search-box,
+  .search-box input {
+    min-height: 44px;
+  }
+
+  .chat-form textarea {
+    min-height: 44px;
+  }
+
+  input[type="range"] {
+    min-width: 44px;
+  }
+}

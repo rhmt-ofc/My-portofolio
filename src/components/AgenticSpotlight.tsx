@@ -80,6 +80,7 @@ function WorkflowNodeCard({ node }: { node: WorkflowNode }) {
           alt=""
           width={22}
           height={22}
+          loading="lazy"
           decoding="async"
         />
       </span>
@@ -98,6 +99,7 @@ function WorkflowNodeCard({ node }: { node: WorkflowNode }) {
                   alt=""
                   width={13}
                   height={13}
+                  loading="lazy"
                   decoding="async"
                 />
               )}

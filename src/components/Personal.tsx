@@ -32,6 +32,7 @@ export default function Personal() {
               width="736"
               height="981"
               loading="lazy"
+              decoding="async"
             />
           </div>
           <figcaption>
@@ -54,6 +55,8 @@ export default function Personal() {
               alt={active.name}
               width={active.width}
               height={active.height}
+              loading="lazy"
+              decoding="async"
             />
             <div>
               <p className="eyebrow">{active.origin}</p>

@@ -32,9 +32,9 @@ export function VisitButton({ href, children = 'Kunjungi Website' }: { href: str
   return <a href={href} target="_blank" rel="noopener noreferrer" className="visit-button"><span>{children}</span><ArrowUpRight size={15}/></a>;
 }
 
-export function SafeImage({ src, alt, className = '', ...props }: { src: string; alt: string; className?: string; width?: number; height?: number }) {
+export function SafeImage({ src, alt, className = '', ...props }: { src: string; alt: string; className?: string; width?: number; height?: number; loading?: 'eager' | 'lazy'; decoding?: 'async' | 'sync' | 'auto'; fetchPriority?: 'high' | 'low' | 'auto' }) {
   const [failed, setFailed] = useState(!src);
-  return failed ? <span className={`image-fallback ${className}`} role="img" aria-label={alt}>{alt.split(' ').map(x => x[0]).slice(0, 2).join('')}</span> : <img {...props} src={src} alt={alt} className={className} onError={() => setFailed(true)}/>;
+  return failed ? <span className={`image-fallback ${className}`} role="img" aria-label={alt}>{alt.split(' ').map(x => x[0]).slice(0, 2).join('')}</span> : <img loading="lazy" decoding="async" {...props} src={src} alt={alt} className={className} onError={() => setFailed(true)}/>;
 }
 
 export function Modal({ children, label, onClose, className = '' }: { children: ReactNode; label: string; onClose: () => void; className?: string }) {

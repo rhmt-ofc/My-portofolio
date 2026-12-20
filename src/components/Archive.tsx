@@ -27,6 +27,7 @@ export function WorkCover({ work, isModal = false }: { work: Project; isModal?: 
         alt={work.name}
         aria-hidden="true"
         loading={isModal ? "eager" : "lazy"}
+        decoding="async"
         onError={() => {
           if (work.banner) setImgError(true);
         }}
@@ -45,6 +46,7 @@ export function WorkFavicon({ url, icon, title }: { url?: string; icon?: string;
       alt=""
       aria-hidden="true"
       loading="lazy"
+      decoding="async"
       onError={() => setFailed(true)}
     />
   );

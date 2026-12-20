@@ -233,6 +233,7 @@ export default function AgenticHeroStage({ paused = false }: AgenticHeroStagePro
           height="921"
           alt="Rohmatulloh (R_HMT OFC) — Agentic Developer dengan kacamata dan hoodie hitam"
           fetchPriority="high"
+          decoding="async"
         />
       </div>
 
