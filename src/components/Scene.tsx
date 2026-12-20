@@ -2,7 +2,7 @@ import { useRef, useState, type PointerEvent } from 'react';
 import { ArrowUpRight, Braces, Layers3 } from 'lucide-react';
 import { PROJECTS } from '../data';
 const photos=[
-  {id:'portrait',src:'/images/pp.webp',alt:'Foto asli R_HMT dengan kacamata dan hoodie hitam',title:'R_HMT',caption:'Student · Developer · Explorer',width:762,height:960},
+  {id:'portrait',src:'/images/pp.webp',alt:'Rohmatulloh (RHMT / R_HMT OFC) — #JuaraVibeCoding Google Cloud & Google for Developers',title:'R_HMT',caption:'Student · Developer · Explorer',width:762,height:960},
   {id:'work',src:'/components/works/repo-flow.svg',alt:'Ilustrasi RepoFlow, salah satu karya R_HMT',title:'Selected Works',caption:'Build. Learn. Repeat.',width:820,height:500},
   {id:'personal',src:'/images/anime-v22/elaina.webp',alt:'Elaina',title:'Elaina',caption:'A little more me.',width:600,height:900}
 ];

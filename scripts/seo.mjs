@@ -35,6 +35,11 @@ export async function applySEO(page){
       loc: `${origin}images/pp-dev.webp`,
       title: 'Avatar R_HMT OFC — Rohmatulloh',
       caption: 'Avatar resmi Rohmatulloh (R_HMT OFC / RHMT) developer portofolio rhmt.biz.id.'
+    },
+    {
+      loc: `${origin}og-banner.jpg`,
+      title: 'Rohmatulloh (RHMT / R_HMT OFC) — Personal Digital Archive Banner',
+      caption: 'Banner resmi portofolio Rohmatulloh (RHMT OFC / R_HMT OFC) — Agentic Developer & Web Engineer di rhmt.biz.id.'
     }
   ];
 

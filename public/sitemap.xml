@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.rhmt.biz.id/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <image:image>
       <image:loc>https://www.rhmt.biz.id/images/agentic-developer.jpg</image:loc>
       <image:title>Rohmatulloh (RHMT / R_HMT OFC) — Agentic Developer</image:title>
@@ -18,9 +18,14 @@
       <image:title>Avatar R_HMT OFC — Rohmatulloh</image:title>
       <image:caption>Avatar resmi Rohmatulloh (R_HMT OFC / RHMT) developer portofolio rhmt.biz.id.</image:caption>
     </image:image>
+    <image:image>
+      <image:loc>https://www.rhmt.biz.id/og-banner.jpg</image:loc>
+      <image:title>Rohmatulloh (RHMT / R_HMT OFC) — Personal Digital Archive Banner</image:title>
+      <image:caption>Banner resmi portofolio Rohmatulloh (RHMT OFC / R_HMT OFC) — Agentic Developer &amp; Web Engineer di rhmt.biz.id.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.rhmt.biz.id/agentic-engine</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
 </urlset>
