@@ -298,11 +298,13 @@
     {
       "name": "SANN404 FORUM",
       "title": "FORUM & SALURAN WHATSAPP",
-      "tagline": "Forum komunitas digital dan saluran pembaruan SANN404 (saannforum.web.id).",
+      "tagline": "Forum komunitas digital dan saluran pembaruan SANN404 (saannforum.web.id | github.com/sannnproject).",
       "image": "/images/sann404-forum.webp",
       "url": "https://whatsapp.com/channel/0029Vb7vOOyLY6cyTRQF1M06",
       "status": "Saluran WhatsApp Resmi",
-      "members": []
+      "members": [
+        "sannnproject"
+      ]
     }
   ],
   "PEOPLE": [
